@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterplop · Dashboard de indicadores 2024-S1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{
+    --blue:#1A56DB; --yellow:#FBBF24; --purple:#7C3AED;
+    --purple-dk:#4C1D95; --ink:#1F2937; --muted:#6B7280; --line:#E5E7EB;
+    --bg:#F6F5FB; --card:#FFFFFF; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;margin:0}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px 48px}
+
+  header{background:linear-gradient(115deg,var(--purple-dk) 0%,var(--purple) 55%,var(--blue) 100%);color:#fff;margin-bottom:28px}
+  header .wrap{display:flex;align-items:center;gap:24px;padding:26px 24px}
+  header .logo{background:#fff;border-radius:14px;padding:8px 12px;height:84px;display:flex;align-items:center}
+  header .logo img{height:68px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:.2px}
+  header p{margin:4px 0 0;opacity:.88}
+  header .stamp{margin-left:auto;text-align:right;font-size:12px;opacity:.85}
+  header .stamp b{display:block;font-size:15px;opacity:1}
+  .accent{height:5px;background:var(--yellow)}
+
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+  nav a{color:var(--purple-dk);text-decoration:none;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px}
+  nav a:hover{border-color:var(--purple)}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+  .tile{background:var(--card);border-radius:var(--radius);padding:16px 18px;border:1px solid var(--line)}
+  .tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .tile .v{font-family:Outfit,Inter,sans-serif;font-size:28px;font-weight:700;margin-top:2px}
+  .tile .s{font-size:12px;color:var(--muted)}
+  .tile.hl{border-top:4px solid var(--yellow)}
+
+  section{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);padding:22px 24px;margin-bottom:22px}
+  section .head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  section .num{font-family:Outfit,sans-serif;font-weight:700;color:#fff;background:var(--purple);border-radius:8px;padding:1px 9px;font-size:13px}
+  section h2{font-size:21px}
+  section .q{color:var(--muted);margin:0 0 16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+  h3{font-size:15px;font-weight:600;margin-bottom:8px}
+  .insight{background:#FFFBEB;border-left:4px solid var(--yellow);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:13.5px}
+  .insight b{color:var(--purple-dk)}
+
+  .hero{background:linear-gradient(135deg,#F5F0FF,#EEF3FF);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .hero .v{font-family:Outfit,sans-serif;font-size:34px;font-weight:700;color:var(--purple-dk)}
+  .hero .k{font-size:12.5px;color:var(--muted)}
+  .rules{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .rules span{font-size:12px;background:#F3F4F6;border-radius:6px;padding:3px 9px}
+
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  svg text{font-family:Inter,system-ui,sans-serif}
+  .axis text{fill:var(--muted);font-size:11px}
+  .lbl{fill:var(--ink);font-size:11.5px}
+  .val{fill:var(--ink);font-size:11.5px;font-weight:600}
+  .mark{transition:opacity .15s}
+  .mark:hover{opacity:.8}
+
+  details{margin-top:10px;font-size:12.5px}
+  summary{cursor:pointer;color:var(--blue)}
+  table{border-collapse:collapse;width:100%;margin-top:8px}
+  th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+  tr.sel td{background:#F5F0FF;font-weight:600}
+
+  #tip{position:fixed;pointer-events:none;background:#111827;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
+  footer{color:var(--muted);font-size:12px;line-height:1.6}
+  footer ul{margin:6px 0 0;padding-left:18px}
+
+  @media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}.grid2,.grid3,.hero{grid-template-columns:1fr}header .stamp{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo"><img src="__LOGO__" alt="Masterplop"></div>
+    <div>
+      <h1>Indicadores de negocio · Primer semestre 2024</h1>
+      <p>Tarjetas de crédito y débito · 17 países · Enero – Junio 2024</p>
+    </div>
+    <div class="stamp"><b>Analytics Engineering</b>Fuente: db_transac · mcg_list</div>
+  </div>
+  <div class="accent"></div>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#cashback">Reto cashback</a><a href="#volumen">Volumen</a><a href="#ticket-trim">Ticket trimestral</a>
+    <a href="#ticket-reg">Ticket regional</a><a href="#mcg">Top comercios</a><a href="#contactless">Adopción contactless</a><a href="#notas">Notas</a>
+  </nav>
+
+  <div class="tiles" id="tiles"></div>
+
+  <!-- RETO CASHBACK -->
+  <section id="cashback">
+    <div class="head"><span class="num">★</span><h2>Reto principal · Cashback mayo 2024</h2></div>
+    <p class="q">¿Cuál es el costo total de la campaña y a cuántas tarjetas impactó?</p>
+    <div class="rules"><span>Crédito</span><span>Emitidas en Chile</span><span>Comercio fuera de Chile (ctry_mrch)</span><span>Mayo 2024</span><span>7% del gasto neto</span><span>Tope 50 USD por tarjeta</span></div>
+    <div class="hero" id="cb-hero"></div>
+    <div class="grid2">
+      <div><h3>Tarjetas según cashback recibido (USD)</h3><div id="cb-dist"></div></div>
+      <div><h3>Sensibilidad: costo según el criterio aplicado (USD)</h3><div id="cb-sens"></div></div>
+    </div>
+    <div class="insight" id="cb-insight"></div>
+  </section>
+
+  <!-- VOLUMEN -->
+  <section id="volumen">
+    <div class="head"><span class="num">1</span><h2>Volumen de tarjetas activas</h2></div>
+    <p class="q">Cantidad de tarjetas por tipo que realizaron transacciones en cada trimestre.</p>
+    <div class="grid2">
+      <div><h3>Tarjetas activas por trimestre</h3><div class="legend"><span><i style="background:var(--purple)"></i>Crédito</span><span><i style="background:var(--yellow)"></i>Débito</span></div><div id="vol"></div></div>
+      <div><h3>Tarjetas activas por producto y tipo</h3><div class="legend"><span><i style="background:var(--purple)"></i>Crédito</span><span><i style="background:var(--yellow)"></i>Débito</span></div><div id="vol-prod"></div></div>
+    </div>
+    <div class="insight" id="vol-insight"></div>
+  </section>
+
+  <!-- TICKET TRIMESTRAL -->
+  <section id="ticket-trim">
+    <div class="head"><span class="num">2</span><h2>Ticket trimestral</h2></div>
+    <p class="q">Gasto promedio por tarjeta de crédito en cada trimestre (gasto neto ÷ tarjetas de crédito activas).</p>
+    <div class="grid3">
+      <div><h3>Gasto promedio por tarjeta de crédito</h3><div id="tt"></div></div>
+      <div><h3>Gasto mensual por tarjeta de crédito activa</h3><div id="tt-mes"></div></div>
+    </div>
+    <div class="insight" id="tt-insight"></div>
+  </section>
+
+  <!-- TICKET REGIONAL -->
+  <section id="ticket-reg">
+    <div class="head"><span class="num">3</span><h2>Ticket regional · Sudamérica</h2></div>
+    <p class="q">Monto promedio por transacción de tarjetas de crédito, por producto, en tarjetas emitidas en países de Sudamérica.</p>
+    <div class="grid3">
+      <div><h3>Ticket promedio por producto (USD)</h3><div id="tr"></div></div>
+      <div><h3>Ticket promedio por país y producto (USD)</h3><div id="tr-heat"></div></div>
+    </div>
+    <div class="insight" id="tr-insight"></div>
+  </section>
+
+  <!-- TOP MCG -->
+  <section id="mcg">
+    <div class="head"><span class="num">4</span><h2>Top 10 comercios por categoría (MCG)</h2></div>
+    <p class="q">Participación de cada Merchant Category Group en el gasto neto total.</p>
+    <div id="mcg-chart"></div>
+    <div class="insight" id="mcg-insight"></div>
+  </section>
+
+  <!-- CONTACTLESS -->
+  <section id="contactless">
+    <div class="head"><span class="num">5</span><h2>Adopción tecnológica · Contactless</h2></div>
+    <p class="q">Porcentaje del gasto pagado con contactless, por país del comercio (ordenado de mayor a menor).</p>
+    <div class="legend"><span><i style="background:var(--blue);border-radius:50%"></i>% gasto contactless del país</span><span><i style="background:var(--yellow);height:3px"></i>Promedio total</span></div>
+    <div id="ctl"></div>
+    <div class="insight" id="ctl-insight"></div>
+  </section>
+
+  <section id="notas">
+    <div class="head"><h2>Notas metodológicas</h2></div>
+    <footer>
+      <ul>
+        <li>Base: 2.400.000 transacciones, 59.997 tarjetas, 1-ene-2024 a 30-jun-2024. Montos en USD.</li>
+        <li>Se estandarizaron <b>product_type</b> (6 escrituras → Crédito / Débito), <b>países</b> (Brasil/Brazil, México/Mexico, Perú/Peru, Panamá/Panama, República/Republica Dominicana), <b>fechas</b> (dd/mm/yyyy y dd-mm-yyyy) y <b>horas</b> (hh:mm:ss y hh.mm.ss).</li>
+        <li>El MCG 35 (12.000 transacciones) no existe en el maestro: se conserva como “Sin categoría” para que los totales cuadren.</li>
+        <li>2.400 montos negativos se tratan como devoluciones: restan en los indicadores de gasto y se excluyen en los promedios por transacción y en el medio de pago.</li>
+        <li>El flag is_xb no es consistente con los países; la condición internacional se recalcula comparando ctry_card y ctry_mrch.</li>
+        <li>Código SQL (DuckDB), supuestos y detalle en el README del repositorio.</li>
+      </ul>
+    </footer>
+  </section>
+</div>
+<div id="tip"></div>
+
+<script>
+const D = /*__DATA__*/;
+const C = {blue:'#1A56DB', yellow:'#FBBF24', purple:'#7C3AED', purpleDk:'#4C1D95', line:'#E5E7EB', muted:'#6B7280', gray:'#C7CBD3'};
+const nf  = (v,d=0)=> new Intl.NumberFormat('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const usd = (v,d=0)=> 'US$ ' + nf(v,d);
+const big = v => v>=1e6 ? 'US$ '+nf(v/1e6,1)+' M' : usd(v);
+const NS='http://www.w3.org/2000/svg';
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function el(tag,attrs={},parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent&&parent.appendChild(n);return n}
+function txt(parent,x,y,s,cls,anchor='start',extra={}){const t=el('text',{x,y,class:cls,'text-anchor':anchor,...extra},parent);t.textContent=s;return t}
+function svg(host,w,h){const s=el('svg',{viewBox:`0 0 ${w} ${h}`,width:'100%',role:'img'});document.getElementById(host).appendChild(s);return s}
+function hover(node,html){node.classList.add('mark');node.addEventListener('mousemove',e=>showTip(e,html));node.addEventListener('mouseleave',hideTip)}
+// Barra con extremo de datos redondeado (4px) y base recta
+function barH(g,x,y,w,h,fill){ if(w<=0) return el('rect',{x,y,width:0,height:h},g);
+  const r=Math.min(4,w,h/2); const d=`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`;
+  return el('path',{d,fill},g)}
+function barV(g,x,y,w,h,fill){ const r=Math.min(4,w/2,h); const d=`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; return el('path',{d,fill},g)}
+function table(host,cols,rows,selFn){const d=document.createElement('details');d.innerHTML='<summary>Ver datos</summary>';const t=document.createElement('table');
+  t.innerHTML='<tr>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+rows.map(r=>`<tr class="${selFn&&selFn(r)?'sel':''}">`+cols.map(c=>`<td>${c[1](r)}</td>`).join('')+'</tr>').join('');
+  d.appendChild(t);document.getElementById(host).appendChild(d)}
+// Barras horizontales genéricas (una serie = un color)
+function hbars(host,rows,{label,value,fmt,color,labelW=170,w=560,rowH=30,max,tipFn}){
+  const h=rows.length*rowH+8, s=svg(host,w,h), plotW=w-labelW-90, M=max??Math.max(...rows.map(value));
+  rows.forEach((r,i)=>{const y=i*rowH+4, bw=Math.max(0,value(r))/M*plotW;
+    txt(s,labelW-10,y+rowH/2+4,label(r),'lbl','end');
+    const b=barH(s,labelW,y+6,bw,rowH-12,color(r,i)); hover(b,tipFn?tipFn(r):`<b>${label(r)}</b><br>${fmt(value(r))}`);
+    txt(s,labelW+bw+8,y+rowH/2+4,fmt(value(r)),'val');});
+  return s}
+
+const R=D.resumen_general[0], CB=D.cashback_resumen[0];
+const vol=D.kpi_volumen, q=t=>vol.filter(r=>r.trimestre===t);
+const credQ2=q('Q2-2024').find(r=>r.product_type==='Crédito');
+
+// ---------- Tiles ----------
+document.getElementById('tiles').innerHTML=[
+  ['Transacciones',nf(R.transacciones),'Ene – Jun 2024'],
+  ['Tarjetas con movimiento',nf(R.tarjetas),'Crédito y débito'],
+  ['Gasto neto total',big(R.gasto_neto_usd),'Compras – devoluciones'],
+  ['Costo campaña cashback',usd(CB.costo_total_cashback_usd),nf(CB.tarjetas_impactadas)+' tarjetas impactadas',true]
+].map(([k,v,s,hl])=>`<div class="tile ${hl?'hl':''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+// ---------- Cashback ----------
+document.getElementById('cb-hero').innerHTML=`
+  <div><div class="v">${usd(CB.costo_total_cashback_usd,2)}</div><div class="k">Costo total del cashback para Masterplop</div></div>
+  <div><div class="v">${nf(CB.tarjetas_impactadas)}</div><div class="k">Tarjetas impactadas (cashback &gt; 0)</div></div>
+  <div><div class="v">${nf(CB.tarjetas_en_tope)}</div><div class="k">Tarjetas que llegaron al tope de 50 USD (${nf(100*CB.tarjetas_en_tope/CB.tarjetas_impactadas,1)}%)</div></div>`;
+(()=>{const rows=D.cashback_distribucion, w=560,h=260,l=46,b=36,t=24, s=svg('cb-dist',w,h), M=Math.max(...rows.map(r=>r.tarjetas));
+  const pw=w-l-10, bw=pw/rows.length;
+  [0,1000,2000,3000].forEach(v=>{const y=h-b-(v/M)*(h-b-t)*0.92; el('line',{x1:l,x2:w-10,y1:y,y2:y,stroke:C.line},s); txt(s,l-8,y+4,nf(v),'axis','end')});
+  rows.forEach((r,i)=>{const bh=(r.tarjetas/M)*(h-b-t)*0.92, x=l+i*bw+bw*0.18, y=h-b-bh, top=r.rango_cashback_usd.startsWith('50');
+    const n=barV(s,x,y,bw*0.64,bh,top?C.yellow:C.purple); hover(n,`<b>${r.rango_cashback_usd} USD</b><br>${nf(r.tarjetas)} tarjetas<br>Costo: ${usd(r.costo_usd,2)}`);
+    txt(s,x+bw*0.32,y-6,nf(r.tarjetas),'val','middle'); txt(s,x+bw*0.32,h-b+16,r.rango_cashback_usd,'axis','middle')});
+  table('cb-dist',[['Rango USD',r=>r.rango_cashback_usd],['Tarjetas',r=>nf(r.tarjetas)],['Costo',r=>usd(r.costo_usd,2)]],rows)})();
+(()=>{const rows=D.cashback_sensibilidad;
+  hbars('cb-sens',rows,{label:r=>r.escenario.split('.')[0]+'. '+({A:'Criterio aplicado',B:'Sin restar devoluciones',C:'Usando is_xb',D:'Sin normalizar tipo'})[r.escenario[0]],
+    value:r=>r.costo_con_tope_usd,fmt:v=>usd(v),color:r=>r.escenario[0]==='A'?C.purple:C.gray,labelW:170,rowH:40,
+    tipFn:r=>`<b>${r.escenario}</b><br>Costo con tope: ${usd(r.costo_con_tope_usd,2)}<br>Tarjetas: ${nf(r.tarjetas_impactadas)}<br>Sin tope: ${usd(r.costo_sin_tope_usd,2)}`});
+  table('cb-sens',[['Escenario',r=>r.escenario],['Tarjetas',r=>nf(r.tarjetas_impactadas)],['Con tope',r=>usd(r.costo_con_tope_usd,2)],['Sin tope',r=>usd(r.costo_sin_tope_usd,2)]],rows,r=>r.escenario[0]==='A')})();
+(()=>{const S=D.cashback_sensibilidad, A=S[0], C_=S[2], D_=S[3];
+  document.getElementById('cb-insight').innerHTML=`<b>Lectura:</b> la campaña cuesta <b>${usd(CB.costo_total_cashback_usd,2)}</b> y premia a <b>${nf(CB.tarjetas_impactadas)}</b> tarjetas. El tope de 50 USD es la palanca de costo más importante: sin él la campaña costaría ${usd(CB.costo_sin_tope_usd)}, y el tope ahorra un ${nf(100*CB.ahorro_por_tope_usd/CB.costo_sin_tope_usd,0)}%. Dos de cada tres tarjetas lo alcanzan, así que el gasto internacional de estos clientes es alto. La calidad de datos cambia la respuesta: con el flag is_xb el costo se subestima en ${nf(100*(1-C_.costo_con_tope_usd/A.costo_con_tope_usd),0)}%, y sin normalizar el tipo de producto solo aparecen ${nf(D_.tarjetas_impactadas)} tarjetas (−${nf(100*(1-D_.costo_con_tope_usd/A.costo_con_tope_usd),0)}% del costo).`})();
+
+// ---------- Volumen ----------
+(()=>{const w=560,h=270,l=66,b=34,t=26,s=svg('vol',w,h),M=60000,qs=['Q1-2024','Q2-2024'],gw=(w-l-20)/2;
+  [0,20000,40000,60000].forEach(v=>{const y=h-b-(v/M)*(h-b-t); el('line',{x1:l,x2:w-10,y1:y,y2:y,stroke:C.line},s); txt(s,l-8,y+4,nf(v),'axis','end')});
+  qs.forEach((qq,i)=>{const x0=l+i*gw+gw*0.18, bw=gw*0.3;
+    ['Crédito','Débito'].forEach((tp,j)=>{const r=q(qq).find(z=>z.product_type===tp), bh=r.tarjetas_activas/M*(h-b-t), x=x0+j*(bw+2), y=h-b-bh;
+      const n=barV(s,x,y,bw,bh,tp==='Crédito'?C.purple:C.yellow); hover(n,`<b>${qq} · ${tp}</b><br>${nf(r.tarjetas_activas)} tarjetas<br>${nf(r.transacciones)} transacciones`);
+      txt(s,x+bw/2,y-6,nf(r.tarjetas_activas),'val','middle')});
+    txt(s,x0+gw*0.3+1,h-b+18,qq,'axis','middle')});
+  table('vol',[['Trimestre',r=>r.trimestre],['Tipo',r=>r.product_type],['Tarjetas activas',r=>nf(r.tarjetas_activas)],['Transacciones',r=>nf(r.transacciones)]],vol)})();
+(()=>{const rows=D.kpi_volumen_producto.filter(r=>r.trimestre==='Q2-2024'), w=560,h=270,l=66,b=34,t=34,s=svg('vol-prod',w,h),M=Math.ceil(Math.max(...rows.map(r=>r.tarjetas_activas))/5000)*5000, ps=['P1','P2','P3','P4','P5'], gw=(w-l-20)/5;
+  [...Array(M/5000+1).keys()].map(k=>k*5000).forEach(v=>{const y=h-b-(v/M)*(h-b-t); el('line',{x1:l,x2:w-10,y1:y,y2:y,stroke:C.line},s); txt(s,l-8,y+4,nf(v),'axis','end')});
+  ps.forEach((p,i)=>{const x0=l+i*gw+gw*0.12, bw=gw*0.36;
+    ['Crédito','Débito'].forEach((tp,j)=>{const r=rows.find(z=>z.product_name===p&&z.product_type===tp), bh=r.tarjetas_activas/M*(h-b-t), x=x0+j*(bw+2), y=h-b-bh;
+      const n=barV(s,x,y,bw,bh,tp==='Crédito'?C.purple:C.yellow); hover(n,`<b>${p} · ${tp} · Q2-2024</b><br>${nf(r.tarjetas_activas)} tarjetas`);
+      txt(s,x+bw/2,y-6,nf(r.tarjetas_activas/1000,1)+'k','val','middle',{'font-size':'10.5'})});
+    txt(s,x0+bw+1,h-b+18,p,'axis','middle')});
+  txt(s,w-10,12,'Trimestre Q2-2024','axis','end');
+  table('vol-prod',[['Trimestre',r=>r.trimestre],['Tipo',r=>r.product_type],['Producto',r=>r.product_name],['Tarjetas',r=>nf(r.tarjetas_activas)]],D.kpi_volumen_producto)})();
+(()=>{const c1=q('Q1-2024').find(r=>r.product_type==='Crédito'),d1=q('Q1-2024').find(r=>r.product_type==='Débito'),d2=q('Q2-2024').find(r=>r.product_type==='Débito');
+  const share=100*credQ2.tarjetas_activas/(credQ2.tarjetas_activas+d2.tarjetas_activas);
+  document.getElementById('vol-insight').innerHTML=`<b>Lectura:</b> la base activa crece en ambos tipos entre trimestres: crédito <b>+${nf(100*(credQ2.tarjetas_activas/c1.tarjetas_activas-1),1)}%</b> (${nf(c1.tarjetas_activas)} → ${nf(credQ2.tarjetas_activas)}) y débito <b>+${nf(100*(d2.tarjetas_activas/d1.tarjetas_activas-1),1)}%</b>. Crédito es el negocio principal, con el ${nf(share,0)}% de las tarjetas activas. En la base no aparecen tarjetas prepago, aunque el diccionario las menciona. Por producto, la cartera va de P1 (masivo) a P5, que es el segmento más pequeño.`})();
+
+// ---------- Ticket trimestral ----------
+(()=>{const rows=D.kpi_ticket_trimestral;
+  hbars('tt',rows,{label:r=>r.trimestre,value:r=>r.ticket_promedio_por_tarjeta_usd,fmt:v=>usd(v,0),color:()=>C.purple,labelW:80,w:520,rowH:56,
+    tipFn:r=>`<b>${r.trimestre}</b><br>Ticket: ${usd(r.ticket_promedio_por_tarjeta_usd,2)}<br>Gasto neto: ${big(r.gasto_neto_usd)}<br>Tarjetas: ${nf(r.tarjetas_credito_activas)}<br>Transacciones/tarjeta: ${nf(r.transacciones_por_tarjeta,1)}`});
+  const [a,b]=rows, box=document.createElement('div'); box.className='hero'; box.style.cssText='margin:14px 0 0;padding:12px 16px';
+  box.innerHTML=[['Tarjetas de crédito activas',nf(a.tarjetas_credito_activas)+' → '+nf(b.tarjetas_credito_activas)],['Transacciones por tarjeta',nf(a.transacciones_por_tarjeta,1)+' → '+nf(b.transacciones_por_tarjeta,1)],['Gasto neto crédito',big(a.gasto_neto_usd)+' → '+big(b.gasto_neto_usd)]]
+    .map(([k,v])=>`<div><div class="k">${k}</div><div style="font:600 16px Outfit,Inter,sans-serif;color:#4C1D95">${v}</div></div>`).join('');
+  document.getElementById('tt').appendChild(box);
+  table('tt',[['Trimestre',r=>r.trimestre],['Tarjetas',r=>nf(r.tarjetas_credito_activas)],['Gasto neto',r=>usd(r.gasto_neto_usd)],['Ticket',r=>usd(r.ticket_promedio_por_tarjeta_usd,2)],['Txn/tarjeta',r=>nf(r.transacciones_por_tarjeta,1)]],rows)})();
+(()=>{const rows=D.tendencia_mensual.filter(r=>r.product_type==='Crédito'), w=480,h=240,l=56,b=30,t=20,r_=30,s=svg('tt-mes',w,h), M=2400, mes=['Ene','Feb','Mar','Abr','May','Jun'];
+  const X=i=>l+i*(w-l-r_)/5, Y=v=>h-b-(v/M)*(h-b-t);
+  [0,800,1600,2400].forEach(v=>{el('line',{x1:l,x2:w-r_,y1:Y(v),y2:Y(v),stroke:C.line},s); txt(s,l-8,Y(v)+4,nf(v),'axis','end')});
+  mes.forEach((m,i)=>txt(s,X(i),h-b+18,m,'axis','middle'));
+  el('path',{d:rows.map((r,i)=>(i?'L':'M')+X(i)+','+Y(r.gasto_por_tarjeta_usd)).join(''),fill:'none',stroke:C.purple,'stroke-width':2},s);
+  rows.forEach((r,i)=>{el('circle',{cx:X(i),cy:Y(r.gasto_por_tarjeta_usd),r:4.5,fill:C.purple,stroke:'#fff','stroke-width':2},s);
+    const hit=el('rect',{x:X(i)-20,y:t,width:40,height:h-b-t,fill:'transparent'},s); hover(hit,`<b>${mes[i]} 2024 · Crédito</b><br>${usd(r.gasto_por_tarjeta_usd,2)} por tarjeta<br>${nf(r.tarjetas_activas)} tarjetas activas`)});
+  [0,5].forEach(i=>txt(s,X(i)+(i?4:0),Y(rows[i].gasto_por_tarjeta_usd)-12,usd(rows[i].gasto_por_tarjeta_usd),'val',i?'end':'start'));
+  table('tt-mes',[['Mes',r=>mes[r.mes-1]],['Tarjetas',r=>nf(r.tarjetas_activas)],['Gasto neto',r=>usd(r.gasto_neto_usd)],['Gasto/tarjeta',r=>usd(r.gasto_por_tarjeta_usd,2)]],rows)})();
+(()=>{const [a,b_]=D.kpi_ticket_trimestral, m=D.tendencia_mensual.filter(r=>r.product_type==='Crédito');
+  document.getElementById('tt-insight').innerHTML=`<b>Lectura:</b> el gasto promedio por tarjeta de crédito pasa de <b>${usd(a.ticket_promedio_por_tarjeta_usd)}</b> en Q1 a <b>${usd(b_.ticket_promedio_por_tarjeta_usd)}</b> en Q2 (<b>+${nf(100*(b_.ticket_promedio_por_tarjeta_usd/a.ticket_promedio_por_tarjeta_usd-1),0)}%</b>). El aumento no se explica solo por más tarjetas (+${nf(100*(b_.tarjetas_credito_activas/a.tarjetas_credito_activas-1),0)}%). Cada tarjeta transa más (${nf(a.transacciones_por_tarjeta,1)} → ${nf(b_.transacciones_por_tarjeta,1)} transacciones) y gasta más en cada mes: el gasto mensual por tarjeta se multiplica por ${nf(m[5].gasto_por_tarjeta_usd/m[0].gasto_por_tarjeta_usd,1)} entre enero y junio.`})();
+
+// ---------- Ticket regional ----------
+(()=>{const rows=D.kpi_ticket_regional;
+  hbars('tr',rows,{label:r=>r.product_name,value:r=>r.ticket_promedio_usd,fmt:v=>usd(v,0),color:()=>C.blue,labelW:44,w:500,rowH:40,
+    tipFn:r=>`<b>${r.product_name}</b><br>Promedio: ${usd(r.ticket_promedio_usd,2)}<br>Mediana: ${usd(r.ticket_mediana_usd,2)}<br>${nf(r.compras)} compras · ${nf(r.tarjetas)} tarjetas`});
+  table('tr',[['Producto',r=>r.product_name],['Compras',r=>nf(r.compras)],['Tarjetas',r=>nf(r.tarjetas)],['Promedio',r=>usd(r.ticket_promedio_usd,2)],['Mediana',r=>usd(r.ticket_mediana_usd,2)]],rows)})();
+(()=>{const rows=D.kpi_ticket_regional_pais, ps=['P1','P2','P3','P4','P5'];
+  const paises=[...new Set(rows.map(r=>r.pais))].sort((x,y)=>{const f=p=>rows.find(r=>r.pais===p&&r.product_name==='P3').ticket_promedio_usd; return f(y)-f(x)});
+  const w=500,lw=86,cw=(w-lw)/5,ch=26,h=paises.length*ch+26,s=svg('tr-heat',w,h);
+  // Escala secuencial de un solo tono (morado), normalizada por producto para comparar países
+  const ramp=t=>{const a=[243,238,254],b=[76,29,149];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`};
+  ps.forEach((p,j)=>txt(s,lw+j*cw+cw/2,14,p,'axis','middle'));
+  paises.forEach((pa,i)=>{txt(s,lw-8,22+i*ch+ch/2+4,pa,'lbl','end');
+    ps.forEach((p,j)=>{const col=rows.filter(r=>r.product_name===p).map(r=>r.ticket_promedio_usd), mn=Math.min(...col), mx=Math.max(...col);
+      const r=rows.find(z=>z.pais===pa&&z.product_name===p), tt=(r.ticket_promedio_usd-mn)/(mx-mn);
+      const c=el('rect',{x:lw+j*cw+1,y:22+i*ch+1,width:cw-2,height:ch-2,rx:4,fill:ramp(0.08+0.85*tt)},s); hover(c,`<b>${pa} · ${p}</b><br>${usd(r.ticket_promedio_usd,2)}<br>${nf(r.compras)} compras`);
+      txt(s,lw+j*cw+cw/2,22+i*ch+ch/2+4,nf(r.ticket_promedio_usd),'val','middle',{style:'fill:'+(tt>0.5?'#fff':'#1F2937')})})});
+  table('tr-heat',[['País',r=>r.pais],['Producto',r=>r.product_name],['Ticket',r=>usd(r.ticket_promedio_usd,2)],['Compras',r=>nf(r.compras)]],rows)})();
+(()=>{const r=D.kpi_ticket_regional, p1=r[0], p5=r[4];
+  document.getElementById('tr-insight').innerHTML=`<b>Lectura:</b> los productos están bien segmentados: el ticket crece de <b>${usd(p1.ticket_promedio_usd)}</b> en P1 a <b>${usd(p5.ticket_promedio_usd)}</b> en P5 (unas ${nf(p5.ticket_promedio_usd/p1.ticket_promedio_usd,0)} veces más). Por país aparecen dos grupos claros: <b>Argentina, Brasil, Chile y Colombia</b> tienen tickets cerca de 2,5 veces más altos que Bolivia, Ecuador, Paraguay, Perú y Uruguay en todos los productos. La mediana queda siempre por debajo del promedio, señal de una distribución con cola a la derecha (pocas compras muy grandes).`})();
+
+// ---------- Top MCG ----------
+(()=>{const all=D.kpi_top_mcg, rows=all.filter(r=>r.ranking<=10);
+  hbars('mcg-chart',rows,{label:r=>r.ranking+'. '+r.mcg_name,value:r=>r.pct_gasto,fmt:v=>nf(v,1)+'%',color:(r,i)=>i<3?C.purple:C.blue,labelW:240,w:1100,rowH:32,max:25,
+    tipFn:r=>`<b>#${r.ranking} ${r.mcg_name}</b><br>${nf(r.pct_gasto,2)}% del gasto<br>Acumulado: ${nf(r.pct_acumulado,2)}%<br>${big(r.gasto_neto_usd)} · ${nf(r.transacciones)} txn`});
+  table('mcg-chart',[['#',r=>r.ranking],['MCG',r=>r.mcg_name],['Gasto neto',r=>usd(r.gasto_neto_usd)],['% gasto',r=>nf(r.pct_gasto,2)+'%'],['% acumulado',r=>nf(r.pct_acumulado,2)+'%']],all,r=>r.ranking<=10);
+  const sc=all.find(r=>r.mcg_id===35);
+  document.getElementById('mcg-insight').innerHTML=`<b>Lectura:</b> el gasto está muy concentrado. Las tres primeras categorías (supermercados, restaurantes y entretenimiento) suman el <b>${nf(rows[2].pct_acumulado,1)}%</b> y el Top 10 llega al <b>${nf(rows[9].pct_acumulado,1)}%</b>. Es gasto de consumo cotidiano, un buen terreno para campañas de recurrencia. El MCG sin categoría (35) representa solo el ${nf(sc.pct_gasto,2)}% y queda en el puesto ${sc.ranking}, así que no altera el ranking. Aun así conviene corregirlo en el maestro.`})();
+
+// ---------- Contactless (dot plot: el eje no parte en 0, por eso puntos y no barras) ----------
+(()=>{const rows=D.kpi_contactless, w=1100, lw=170, rowH=26, h=rows.length*rowH+40, s=svg('ctl',w,h), lo=62.5, hi=65.5, X=v=>lw+(v-lo)/(hi-lo)*(w-lw-80);
+  const tot=100*rows.reduce((a,r)=>a+r.gasto_contactless_usd,0)/rows.reduce((a,r)=>a+r.gasto_total_usd,0);
+  for(let v=63;v<=65.01;v+=0.5){el('line',{x1:X(v),x2:X(v),y1:6,y2:h-28,stroke:C.line},s); txt(s,X(v),h-10,nf(v,1)+'%','axis','middle')}
+  el('line',{x1:X(tot),x2:X(tot),y1:2,y2:h-28,stroke:C.yellow,'stroke-width':3},s); txt(s,X(tot)+6,h-30,'Total '+nf(tot,1)+'%','val');
+  rows.forEach((r,i)=>{const y=10+i*rowH+rowH/2;
+    txt(s,lw-10,y+4,r.pais,'lbl','end'); el('line',{x1:lw,x2:X(r.pct_gasto_contactless),y1:y,y2:y,stroke:'#EEF2FF','stroke-width':2},s);
+    const c=el('circle',{cx:X(r.pct_gasto_contactless),cy:y,r:6,fill:C.blue,stroke:'#fff','stroke-width':2},s);
+    hover(c,`<b>${r.pais}</b> (${r.region})<br>${nf(r.pct_gasto_contactless,2)}% contactless<br>${big(r.gasto_contactless_usd)} de ${big(r.gasto_total_usd)}`);
+    txt(s,X(r.pct_gasto_contactless)+12,y+4,nf(r.pct_gasto_contactless,2)+'%','val')});
+  table('ctl',[['País',r=>r.pais],['Región',r=>r.region],['Gasto total',r=>usd(r.gasto_total_usd)],['Gasto contactless',r=>usd(r.gasto_contactless_usd)],['%',r=>nf(r.pct_gasto_contactless,2)+'%']],rows);
+  const f=rows[0], l=rows[rows.length-1];
+  document.getElementById('ctl-insight').innerHTML=`<b>Lectura:</b> la adopción del contactless es alta y pareja en toda la región: cerca de <b>${nf(tot,0)}%</b> del gasto se paga sin contacto. Entre el primer país (${f.pais}, ${nf(f.pct_gasto_contactless,1)}%) y el último (${l.pais}, ${nf(l.pct_gasto_contactless,1)}%) hay apenas ${nf(f.pct_gasto_contactless-l.pct_gasto_contactless,1)} puntos porcentuales, por eso el eje se amplió para que se vean las diferencias. Centroamérica encabeza el ranking. Con una brecha tan pequeña, el foco ya no es masificar la tecnología sino usarla como canal para la experiencia de pago.`})();
+</script>
+</body>
+</html>

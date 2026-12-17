@@ -1,0 +1,27 @@
+ranking,mcg_id,mcg_name,gasto_neto_usd,transacciones,pct_gasto,pct_acumulado
+1,1,Groceries and Supermarkets,95335277.7,529170,22.16,22.16
+2,2,Restaurants and Dining,73646800.3,411401,17.12,39.28
+3,3,Entertainment,57648996.9,321787,13.4,52.68
+4,4,Travel and Transportation,44456008.0,249349,10.34,63.02
+5,5,Clothing and Accessories,34895828.6,195217,8.11,71.13
+6,6,Electronics and Appliances,27240838.0,151582,6.33,77.46
+7,7,Health and Wellness,21201287.4,117898,4.93,82.39
+8,8,Home Improvement,16422671.9,91868,3.82,86.21
+9,9,Automotive,12781091.3,71661,2.97,89.18
+10,10,Education and Books,9947750.2,55898,2.31,91.49
+11,11,Financial Services,7693963.6,43411,1.79,93.28
+12,12,Professional Services,6147568.6,33920,1.43,94.71
+13,13,Utilities and Bills,4753351.4,26668,1.11,95.82
+14,14,Government Services,3685440.3,20539,0.86,96.68
+15,15,Charity and Donations,2874083.5,16062,0.67,97.35
+16,16,Personal Services,2194940.3,12346,0.51,97.86
+17,35,Sin categoría (MCG 35),2172188.1,12000,0.51,98.37
+18,17,Office Supplies,1666323.5,9722,0.39,98.76
+19,18,Hardware and Garden,1336486.5,7537,0.31,99.07
+20,19,Furniture and Decor,1038155.9,5903,0.24,99.31
+21,20,Sporting Goods,825392.8,4641,0.19,99.5
+22,21,Beauty and Personal Care,694212.4,3646,0.16,99.66
+23,22,Pet Supplies and Services,535121.2,2786,0.12,99.78
+24,23,Telecommunications,406726.4,2100,0.09,99.87
+25,24,Online Services and Digital Goods,292286.6,1609,0.07,99.94
+26,25,Specialty Retail,231918.0,1279,0.05,99.99

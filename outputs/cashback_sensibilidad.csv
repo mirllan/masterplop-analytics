@@ -1,0 +1,5 @@
+escenario,tarjetas_impactadas,costo_con_tope_usd,costo_sin_tope_usd
+"A. Criterio aplicado (neto, ctry_mrch, tope 50)",4029,178471.62,512358.63
+"B. Solo compras, sin descontar devoluciones",4029,178608.88,512908.27
+C. Usando is_xb en vez de ctry_mrch,3955,135160.88,275044.28
+D. Sin normalizar product_type (solo 'Crédito'),689,30183.05,82940.24

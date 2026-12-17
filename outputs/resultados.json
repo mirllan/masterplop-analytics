@@ -1,0 +1,1037 @@
+{
+  "kpi_volumen": [
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "tarjetas_activas": 46747,
+      "transacciones": 892949
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "tarjetas_activas": 8224,
+      "transacciones": 157051
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "tarjetas_activas": 51037,
+      "transacciones": 1148010
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "tarjetas_activas": 8960,
+      "transacciones": 201990
+    }
+  ],
+  "kpi_volumen_producto": [
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P1",
+      "tarjetas_activas": 16328
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P2",
+      "tarjetas_activas": 13895
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P3",
+      "tarjetas_activas": 9436
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P4",
+      "tarjetas_activas": 4698
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P5",
+      "tarjetas_activas": 2390
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P1",
+      "tarjetas_activas": 2837
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P2",
+      "tarjetas_activas": 2490
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P3",
+      "tarjetas_activas": 1648
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P4",
+      "tarjetas_activas": 834
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P5",
+      "tarjetas_activas": 415
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P1",
+      "tarjetas_activas": 17847
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P2",
+      "tarjetas_activas": 15193
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P3",
+      "tarjetas_activas": 10289
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P4",
+      "tarjetas_activas": 5125
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P5",
+      "tarjetas_activas": 2583
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P1",
+      "tarjetas_activas": 3110
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P2",
+      "tarjetas_activas": 2694
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P3",
+      "tarjetas_activas": 1803
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P4",
+      "tarjetas_activas": 902
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P5",
+      "tarjetas_activas": 451
+    }
+  ],
+  "kpi_ticket_trimestral": [
+    {
+      "trimestre": "Q1-2024",
+      "tarjetas_credito_activas": 46747,
+      "gasto_neto_usd": 150964927.1,
+      "ticket_promedio_por_tarjeta_usd": 3229.4,
+      "transacciones_por_tarjeta": 19.1
+    },
+    {
+      "trimestre": "Q2-2024",
+      "tarjetas_credito_activas": 51037,
+      "gasto_neto_usd": 256174004.2,
+      "ticket_promedio_por_tarjeta_usd": 5019.38,
+      "transacciones_por_tarjeta": 22.5
+    }
+  ],
+  "tendencia_mensual": [
+    {
+      "anio": 2024,
+      "mes": 1,
+      "product_type": "Crédito",
+      "tarjetas_activas": 43969,
+      "gasto_neto_usd": 40963555.3,
+      "gasto_por_tarjeta_usd": 931.65
+    },
+    {
+      "anio": 2024,
+      "mes": 1,
+      "product_type": "Débito",
+      "tarjetas_activas": 7748,
+      "gasto_neto_usd": 2300551.9,
+      "gasto_por_tarjeta_usd": 296.92
+    },
+    {
+      "anio": 2024,
+      "mes": 2,
+      "product_type": "Crédito",
+      "tarjetas_activas": 45332,
+      "gasto_neto_usd": 49865585.3,
+      "gasto_por_tarjeta_usd": 1100.01
+    },
+    {
+      "anio": 2024,
+      "mes": 2,
+      "product_type": "Débito",
+      "tarjetas_activas": 7984,
+      "gasto_neto_usd": 2841756.3,
+      "gasto_por_tarjeta_usd": 355.93
+    },
+    {
+      "anio": 2024,
+      "mes": 3,
+      "product_type": "Crédito",
+      "tarjetas_activas": 46711,
+      "gasto_neto_usd": 60135786.5,
+      "gasto_por_tarjeta_usd": 1287.4
+    },
+    {
+      "anio": 2024,
+      "mes": 3,
+      "product_type": "Débito",
+      "tarjetas_activas": 8223,
+      "gasto_neto_usd": 3373616.8,
+      "gasto_por_tarjeta_usd": 410.27
+    },
+    {
+      "anio": 2024,
+      "mes": 4,
+      "product_type": "Crédito",
+      "tarjetas_activas": 48162,
+      "gasto_neto_usd": 68493545.6,
+      "gasto_por_tarjeta_usd": 1422.15
+    },
+    {
+      "anio": 2024,
+      "mes": 4,
+      "product_type": "Débito",
+      "tarjetas_activas": 8465,
+      "gasto_neto_usd": 3890029.0,
+      "gasto_por_tarjeta_usd": 459.54
+    },
+    {
+      "anio": 2024,
+      "mes": 5,
+      "product_type": "Crédito",
+      "tarjetas_activas": 49563,
+      "gasto_neto_usd": 82766518.5,
+      "gasto_por_tarjeta_usd": 1669.93
+    },
+    {
+      "anio": 2024,
+      "mes": 5,
+      "product_type": "Débito",
+      "tarjetas_activas": 8712,
+      "gasto_neto_usd": 4623658.8,
+      "gasto_por_tarjeta_usd": 530.72
+    },
+    {
+      "anio": 2024,
+      "mes": 6,
+      "product_type": "Crédito",
+      "tarjetas_activas": 51021,
+      "gasto_neto_usd": 104913940.1,
+      "gasto_por_tarjeta_usd": 2056.29
+    },
+    {
+      "anio": 2024,
+      "mes": 6,
+      "product_type": "Débito",
+      "tarjetas_activas": 8953,
+      "gasto_neto_usd": 5956165.3,
+      "gasto_por_tarjeta_usd": 665.27
+    }
+  ],
+  "kpi_ticket_regional": [
+    {
+      "product_name": "P1",
+      "compras": 487704,
+      "tarjetas": 12173,
+      "ticket_promedio_usd": 67.72,
+      "ticket_mediana_usd": 52.5
+    },
+    {
+      "product_name": "P2",
+      "compras": 410708,
+      "tarjetas": 10282,
+      "ticket_promedio_usd": 118.46,
+      "ticket_mediana_usd": 91.9
+    },
+    {
+      "product_name": "P3",
+      "compras": 282437,
+      "tarjetas": 7052,
+      "ticket_promedio_usd": 187.15,
+      "ticket_mediana_usd": 145.2
+    },
+    {
+      "product_name": "P4",
+      "compras": 139957,
+      "tarjetas": 3511,
+      "ticket_promedio_usd": 593.29,
+      "ticket_mediana_usd": 459.8
+    },
+    {
+      "product_name": "P5",
+      "compras": 69399,
+      "tarjetas": 1734,
+      "ticket_promedio_usd": 1010.47,
+      "ticket_mediana_usd": 778.9
+    }
+  ],
+  "kpi_ticket_regional_pais": [
+    {
+      "pais": "Argentina",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.52,
+      "compras": 107484
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.35,
+      "compras": 91186
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P3",
+      "ticket_promedio_usd": 215.38,
+      "compras": 60833
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P4",
+      "ticket_promedio_usd": 690.22,
+      "compras": 31425
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1182.22,
+      "compras": 15024
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.75,
+      "compras": 11084
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.57,
+      "compras": 9826
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P3",
+      "ticket_promedio_usd": 82.28,
+      "compras": 5844
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P4",
+      "ticket_promedio_usd": 266.57,
+      "compras": 2904
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P5",
+      "ticket_promedio_usd": 460.03,
+      "compras": 1955
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.44,
+      "compras": 142404
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.66,
+      "compras": 116483
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P3",
+      "ticket_promedio_usd": 215.24,
+      "compras": 84881
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P4",
+      "ticket_promedio_usd": 684.43,
+      "compras": 42625
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1172.04,
+      "compras": 20288
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.06,
+      "compras": 57412
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.64,
+      "compras": 51125
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P3",
+      "ticket_promedio_usd": 216.2,
+      "compras": 33523
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P4",
+      "ticket_promedio_usd": 687.13,
+      "compras": 15981
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1175.21,
+      "compras": 7638
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.3,
+      "compras": 71488
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.1,
+      "compras": 58954
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P3",
+      "ticket_promedio_usd": 216.13,
+      "compras": 42357
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P4",
+      "ticket_promedio_usd": 689.14,
+      "compras": 18642
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1199.08,
+      "compras": 10155
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.71,
+      "compras": 38565
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.52,
+      "compras": 30893
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P3",
+      "ticket_promedio_usd": 83.54,
+      "compras": 21724
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P4",
+      "ticket_promedio_usd": 265.15,
+      "compras": 9981
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P5",
+      "ticket_promedio_usd": 450.45,
+      "compras": 5188
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.78,
+      "compras": 3241
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.18,
+      "compras": 2842
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P3",
+      "ticket_promedio_usd": 84.63,
+      "compras": 1989
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P4",
+      "ticket_promedio_usd": 276.2,
+      "compras": 818
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P5",
+      "ticket_promedio_usd": 430.56,
+      "compras": 721
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.6,
+      "compras": 48598
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.56,
+      "compras": 43109
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P3",
+      "ticket_promedio_usd": 83.76,
+      "compras": 27108
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P4",
+      "ticket_promedio_usd": 267.45,
+      "compras": 15323
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P5",
+      "ticket_promedio_usd": 461.98,
+      "compras": 7333
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.59,
+      "compras": 7428
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P2",
+      "ticket_promedio_usd": 52.82,
+      "compras": 6290
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P3",
+      "ticket_promedio_usd": 83.54,
+      "compras": 4178
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P4",
+      "ticket_promedio_usd": 265.15,
+      "compras": 2258
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P5",
+      "ticket_promedio_usd": 454.07,
+      "compras": 1097
+    }
+  ],
+  "kpi_top_mcg": [
+    {
+      "ranking": 1,
+      "mcg_id": 1,
+      "mcg_name": "Groceries and Supermarkets",
+      "gasto_neto_usd": 95335277.7,
+      "transacciones": 529170,
+      "pct_gasto": 22.16,
+      "pct_acumulado": 22.16
+    },
+    {
+      "ranking": 2,
+      "mcg_id": 2,
+      "mcg_name": "Restaurants and Dining",
+      "gasto_neto_usd": 73646800.3,
+      "transacciones": 411401,
+      "pct_gasto": 17.12,
+      "pct_acumulado": 39.28
+    },
+    {
+      "ranking": 3,
+      "mcg_id": 3,
+      "mcg_name": "Entertainment",
+      "gasto_neto_usd": 57648996.9,
+      "transacciones": 321787,
+      "pct_gasto": 13.4,
+      "pct_acumulado": 52.68
+    },
+    {
+      "ranking": 4,
+      "mcg_id": 4,
+      "mcg_name": "Travel and Transportation",
+      "gasto_neto_usd": 44456008.0,
+      "transacciones": 249349,
+      "pct_gasto": 10.34,
+      "pct_acumulado": 63.02
+    },
+    {
+      "ranking": 5,
+      "mcg_id": 5,
+      "mcg_name": "Clothing and Accessories",
+      "gasto_neto_usd": 34895828.6,
+      "transacciones": 195217,
+      "pct_gasto": 8.11,
+      "pct_acumulado": 71.13
+    },
+    {
+      "ranking": 6,
+      "mcg_id": 6,
+      "mcg_name": "Electronics and Appliances",
+      "gasto_neto_usd": 27240838.0,
+      "transacciones": 151582,
+      "pct_gasto": 6.33,
+      "pct_acumulado": 77.46
+    },
+    {
+      "ranking": 7,
+      "mcg_id": 7,
+      "mcg_name": "Health and Wellness",
+      "gasto_neto_usd": 21201287.4,
+      "transacciones": 117898,
+      "pct_gasto": 4.93,
+      "pct_acumulado": 82.39
+    },
+    {
+      "ranking": 8,
+      "mcg_id": 8,
+      "mcg_name": "Home Improvement",
+      "gasto_neto_usd": 16422671.9,
+      "transacciones": 91868,
+      "pct_gasto": 3.82,
+      "pct_acumulado": 86.21
+    },
+    {
+      "ranking": 9,
+      "mcg_id": 9,
+      "mcg_name": "Automotive",
+      "gasto_neto_usd": 12781091.3,
+      "transacciones": 71661,
+      "pct_gasto": 2.97,
+      "pct_acumulado": 89.18
+    },
+    {
+      "ranking": 10,
+      "mcg_id": 10,
+      "mcg_name": "Education and Books",
+      "gasto_neto_usd": 9947750.2,
+      "transacciones": 55898,
+      "pct_gasto": 2.31,
+      "pct_acumulado": 91.49
+    },
+    {
+      "ranking": 11,
+      "mcg_id": 11,
+      "mcg_name": "Financial Services",
+      "gasto_neto_usd": 7693963.6,
+      "transacciones": 43411,
+      "pct_gasto": 1.79,
+      "pct_acumulado": 93.28
+    },
+    {
+      "ranking": 12,
+      "mcg_id": 12,
+      "mcg_name": "Professional Services",
+      "gasto_neto_usd": 6147568.6,
+      "transacciones": 33920,
+      "pct_gasto": 1.43,
+      "pct_acumulado": 94.71
+    },
+    {
+      "ranking": 13,
+      "mcg_id": 13,
+      "mcg_name": "Utilities and Bills",
+      "gasto_neto_usd": 4753351.4,
+      "transacciones": 26668,
+      "pct_gasto": 1.11,
+      "pct_acumulado": 95.82
+    },
+    {
+      "ranking": 14,
+      "mcg_id": 14,
+      "mcg_name": "Government Services",
+      "gasto_neto_usd": 3685440.3,
+      "transacciones": 20539,
+      "pct_gasto": 0.86,
+      "pct_acumulado": 96.68
+    },
+    {
+      "ranking": 15,
+      "mcg_id": 15,
+      "mcg_name": "Charity and Donations",
+      "gasto_neto_usd": 2874083.5,
+      "transacciones": 16062,
+      "pct_gasto": 0.67,
+      "pct_acumulado": 97.35
+    },
+    {
+      "ranking": 16,
+      "mcg_id": 16,
+      "mcg_name": "Personal Services",
+      "gasto_neto_usd": 2194940.3,
+      "transacciones": 12346,
+      "pct_gasto": 0.51,
+      "pct_acumulado": 97.86
+    },
+    {
+      "ranking": 17,
+      "mcg_id": 35,
+      "mcg_name": "Sin categoría (MCG 35)",
+      "gasto_neto_usd": 2172188.1,
+      "transacciones": 12000,
+      "pct_gasto": 0.51,
+      "pct_acumulado": 98.37
+    },
+    {
+      "ranking": 18,
+      "mcg_id": 17,
+      "mcg_name": "Office Supplies",
+      "gasto_neto_usd": 1666323.5,
+      "transacciones": 9722,
+      "pct_gasto": 0.39,
+      "pct_acumulado": 98.76
+    },
+    {
+      "ranking": 19,
+      "mcg_id": 18,
+      "mcg_name": "Hardware and Garden",
+      "gasto_neto_usd": 1336486.5,
+      "transacciones": 7537,
+      "pct_gasto": 0.31,
+      "pct_acumulado": 99.07
+    },
+    {
+      "ranking": 20,
+      "mcg_id": 19,
+      "mcg_name": "Furniture and Decor",
+      "gasto_neto_usd": 1038155.9,
+      "transacciones": 5903,
+      "pct_gasto": 0.24,
+      "pct_acumulado": 99.31
+    },
+    {
+      "ranking": 21,
+      "mcg_id": 20,
+      "mcg_name": "Sporting Goods",
+      "gasto_neto_usd": 825392.8,
+      "transacciones": 4641,
+      "pct_gasto": 0.19,
+      "pct_acumulado": 99.5
+    },
+    {
+      "ranking": 22,
+      "mcg_id": 21,
+      "mcg_name": "Beauty and Personal Care",
+      "gasto_neto_usd": 694212.4,
+      "transacciones": 3646,
+      "pct_gasto": 0.16,
+      "pct_acumulado": 99.66
+    },
+    {
+      "ranking": 23,
+      "mcg_id": 22,
+      "mcg_name": "Pet Supplies and Services",
+      "gasto_neto_usd": 535121.2,
+      "transacciones": 2786,
+      "pct_gasto": 0.12,
+      "pct_acumulado": 99.78
+    },
+    {
+      "ranking": 24,
+      "mcg_id": 23,
+      "mcg_name": "Telecommunications",
+      "gasto_neto_usd": 406726.4,
+      "transacciones": 2100,
+      "pct_gasto": 0.09,
+      "pct_acumulado": 99.87
+    },
+    {
+      "ranking": 25,
+      "mcg_id": 24,
+      "mcg_name": "Online Services and Digital Goods",
+      "gasto_neto_usd": 292286.6,
+      "transacciones": 1609,
+      "pct_gasto": 0.07,
+      "pct_acumulado": 99.94
+    },
+    {
+      "ranking": 26,
+      "mcg_id": 25,
+      "mcg_name": "Specialty Retail",
+      "gasto_neto_usd": 231918.0,
+      "transacciones": 1279,
+      "pct_gasto": 0.05,
+      "pct_acumulado": 99.99
+    }
+  ],
+  "kpi_contactless": [
+    {
+      "pais": "El Salvador",
+      "region": "Centroamérica",
+      "gasto_total_usd": 4329102.0,
+      "gasto_contactless_usd": 2817773.5,
+      "pct_gasto_contactless": 65.09
+    },
+    {
+      "pais": "Nicaragua",
+      "region": "Centroamérica",
+      "gasto_total_usd": 2115813.2,
+      "gasto_contactless_usd": 1364517.3,
+      "pct_gasto_contactless": 64.49
+    },
+    {
+      "pais": "Costa Rica",
+      "region": "Centroamérica",
+      "gasto_total_usd": 4277151.0,
+      "gasto_contactless_usd": 2756180.9,
+      "pct_gasto_contactless": 64.44
+    },
+    {
+      "pais": "Honduras",
+      "region": "Centroamérica",
+      "gasto_total_usd": 4364529.9,
+      "gasto_contactless_usd": 2805524.1,
+      "pct_gasto_contactless": 64.28
+    },
+    {
+      "pais": "Ecuador",
+      "region": "Sudamérica",
+      "gasto_total_usd": 21524596.2,
+      "gasto_contactless_usd": 13811103.2,
+      "pct_gasto_contactless": 64.16
+    },
+    {
+      "pais": "Chile",
+      "region": "Sudamérica",
+      "gasto_total_usd": 34406516.5,
+      "gasto_contactless_usd": 22026598.2,
+      "pct_gasto_contactless": 64.02
+    },
+    {
+      "pais": "Panamá",
+      "region": "Centroamérica",
+      "gasto_total_usd": 21685929.5,
+      "gasto_contactless_usd": 13874859.1,
+      "pct_gasto_contactless": 63.98
+    },
+    {
+      "pais": "Paraguay",
+      "region": "Sudamérica",
+      "gasto_total_usd": 2194500.7,
+      "gasto_contactless_usd": 1399664.6,
+      "pct_gasto_contactless": 63.78
+    },
+    {
+      "pais": "Uruguay",
+      "region": "Sudamérica",
+      "gasto_total_usd": 4321038.8,
+      "gasto_contactless_usd": 2755315.7,
+      "pct_gasto_contactless": 63.77
+    },
+    {
+      "pais": "República Dominicana",
+      "region": "Caribe",
+      "gasto_total_usd": 6494990.9,
+      "gasto_contactless_usd": 4136554.5,
+      "pct_gasto_contactless": 63.69
+    },
+    {
+      "pais": "Argentina",
+      "region": "Sudamérica",
+      "gasto_total_usd": 64516297.9,
+      "gasto_contactless_usd": 41037757.4,
+      "pct_gasto_contactless": 63.61
+    },
+    {
+      "pais": "México",
+      "region": "Norteamérica",
+      "gasto_total_usd": 85554297.0,
+      "gasto_contactless_usd": 54390594.0,
+      "pct_gasto_contactless": 63.57
+    },
+    {
+      "pais": "Perú",
+      "region": "Sudamérica",
+      "gasto_total_usd": 30018566.9,
+      "gasto_contactless_usd": 19066584.2,
+      "pct_gasto_contactless": 63.52
+    },
+    {
+      "pais": "Brasil",
+      "region": "Sudamérica",
+      "gasto_total_usd": 86541623.2,
+      "gasto_contactless_usd": 54966780.5,
+      "pct_gasto_contactless": 63.51
+    },
+    {
+      "pais": "Colombia",
+      "region": "Sudamérica",
+      "gasto_total_usd": 43274914.4,
+      "gasto_contactless_usd": 27472412.1,
+      "pct_gasto_contactless": 63.48
+    },
+    {
+      "pais": "Bolivia",
+      "region": "Sudamérica",
+      "gasto_total_usd": 6382350.8,
+      "gasto_contactless_usd": 4051294.5,
+      "pct_gasto_contactless": 63.48
+    },
+    {
+      "pais": "Guatemala",
+      "region": "Centroamérica",
+      "gasto_total_usd": 8549937.7,
+      "gasto_contactless_usd": 5408114.8,
+      "pct_gasto_contactless": 63.25
+    }
+  ],
+  "cashback_resumen": [
+    {
+      "tarjetas_con_compras_elegibles": 4029,
+      "tarjetas_impactadas": 4029,
+      "tarjetas_en_tope": 2676,
+      "gasto_neto_elegible_usd": 7319379.7,
+      "costo_sin_tope_usd": 512358.63,
+      "costo_total_cashback_usd": 178471.62,
+      "ahorro_por_tope_usd": 333887.01,
+      "cashback_promedio_usd": 44.3
+    }
+  ],
+  "cashback_distribucion": [
+    {
+      "rango_cashback_usd": "0 - 10",
+      "tarjetas": 46,
+      "costo_usd": 355.24
+    },
+    {
+      "rango_cashback_usd": "10 - 20",
+      "tarjetas": 157,
+      "costo_usd": 2467.87
+    },
+    {
+      "rango_cashback_usd": "20 - 30",
+      "tarjetas": 310,
+      "costo_usd": 7892.88
+    },
+    {
+      "rango_cashback_usd": "30 - 40",
+      "tarjetas": 402,
+      "costo_usd": 14136.1
+    },
+    {
+      "rango_cashback_usd": "40 - 50",
+      "tarjetas": 438,
+      "costo_usd": 19819.53
+    },
+    {
+      "rango_cashback_usd": "50 (tope)",
+      "tarjetas": 2676,
+      "costo_usd": 133800.0
+    }
+  ],
+  "cashback_sensibilidad": [
+    {
+      "escenario": "A. Criterio aplicado (neto, ctry_mrch, tope 50)",
+      "tarjetas_impactadas": 4029,
+      "costo_con_tope_usd": 178471.62,
+      "costo_sin_tope_usd": 512358.63
+    },
+    {
+      "escenario": "B. Solo compras, sin descontar devoluciones",
+      "tarjetas_impactadas": 4029,
+      "costo_con_tope_usd": 178608.88,
+      "costo_sin_tope_usd": 512908.27
+    },
+    {
+      "escenario": "C. Usando is_xb en vez de ctry_mrch",
+      "tarjetas_impactadas": 3955,
+      "costo_con_tope_usd": 135160.88,
+      "costo_sin_tope_usd": 275044.28
+    },
+    {
+      "escenario": "D. Sin normalizar product_type (solo 'Crédito')",
+      "tarjetas_impactadas": 689,
+      "costo_con_tope_usd": 30183.05,
+      "costo_sin_tope_usd": 82940.24
+    }
+  ],
+  "cashback_por_producto": [
+    {
+      "product_name": "P1",
+      "tarjetas_impactadas": 1386,
+      "costo_usd": 52412.19
+    },
+    {
+      "product_name": "P2",
+      "tarjetas_impactadas": 1248,
+      "costo_usd": 57518.29
+    },
+    {
+      "product_name": "P3",
+      "tarjetas_impactadas": 811,
+      "costo_usd": 39381.51
+    },
+    {
+      "product_name": "P4",
+      "tarjetas_impactadas": 397,
+      "costo_usd": 19819.27
+    },
+    {
+      "product_name": "P5",
+      "tarjetas_impactadas": 187,
+      "costo_usd": 9340.36
+    }
+  ],
+  "resumen_general": [
+    {
+      "transacciones": 2400000,
+      "tarjetas": 59997,
+      "gasto_neto_usd": 430124709.4,
+      "paises": 17,
+      "desde": "2024-01-01T00:00:00.000",
+      "hasta": "2024-06-30T00:00:00.000"
+    }
+  ]
+}

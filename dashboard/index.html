@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterplop · Dashboard de indicadores 2024-S1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{
+    --blue:#1A56DB; --yellow:#FBBF24; --purple:#7C3AED;
+    --purple-dk:#4C1D95; --ink:#1F2937; --muted:#6B7280; --line:#E5E7EB;
+    --bg:#F6F5FB; --card:#FFFFFF; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;margin:0}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px 48px}
+
+  header{background:linear-gradient(115deg,var(--purple-dk) 0%,var(--purple) 55%,var(--blue) 100%);color:#fff;margin-bottom:28px}
+  header .wrap{display:flex;align-items:center;gap:24px;padding:26px 24px}
+  header .logo{background:#fff;border-radius:14px;padding:8px 12px;height:84px;display:flex;align-items:center}
+  header .logo img{height:68px}
+  header h1{font-size:28px;font-weight:700;letter-spacing:.2px}
+  header p{margin:4px 0 0;opacity:.88}
+  header .stamp{margin-left:auto;text-align:right;font-size:12px;opacity:.85}
+  header .stamp b{display:block;font-size:15px;opacity:1}
+  .accent{height:5px;background:var(--yellow)}
+
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+  nav a{color:var(--purple-dk);text-decoration:none;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px}
+  nav a:hover{border-color:var(--purple)}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+  .tile{background:var(--card);border-radius:var(--radius);padding:16px 18px;border:1px solid var(--line)}
+  .tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .tile .v{font-family:Outfit,Inter,sans-serif;font-size:28px;font-weight:700;margin-top:2px}
+  .tile .s{font-size:12px;color:var(--muted)}
+  .tile.hl{border-top:4px solid var(--yellow)}
+
+  section{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);padding:22px 24px;margin-bottom:22px}
+  section .head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  section .num{font-family:Outfit,sans-serif;font-weight:700;color:#fff;background:var(--purple);border-radius:8px;padding:1px 9px;font-size:13px}
+  section h2{font-size:21px}
+  section .q{color:var(--muted);margin:0 0 16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+  h3{font-size:15px;font-weight:600;margin-bottom:8px}
+  .insight{background:#FFFBEB;border-left:4px solid var(--yellow);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:13.5px}
+  .insight b{color:var(--purple-dk)}
+
+  .hero{background:linear-gradient(135deg,#F5F0FF,#EEF3FF);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .hero .v{font-family:Outfit,sans-serif;font-size:34px;font-weight:700;color:var(--purple-dk)}
+  .hero .k{font-size:12.5px;color:var(--muted)}
+  .rules{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .rules span{font-size:12px;background:#F3F4F6;border-radius:6px;padding:3px 9px}
+
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  svg text{font-family:Inter,system-ui,sans-serif}
+  .axis text{fill:var(--muted);font-size:11px}
+  .lbl{fill:var(--ink);font-size:11.5px}
+  .val{fill:var(--ink);font-size:11.5px;font-weight:600}
+  .mark{transition:opacity .15s}
+  .mark:hover{opacity:.8}
+
+  details{margin-top:10px;font-size:12.5px}
+  summary{cursor:pointer;color:var(--blue)}
+  table{border-collapse:collapse;width:100%;margin-top:8px}
+  th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+  tr.sel td{background:#F5F0FF;font-weight:600}
+
+  #tip{position:fixed;pointer-events:none;background:#111827;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
+  footer{color:var(--muted);font-size:12px;line-height:1.6}
+  footer ul{margin:6px 0 0;padding-left:18px}
+
+  @media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}.grid2,.grid3,.hero{grid-template-columns:1fr}header .stamp{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo"><img src="data:image/png;base64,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" alt="Masterplop"></div>
+    <div>
+      <h1>Indicadores de negocio · Primer semestre 2024</h1>
+      <p>Tarjetas de crédito y débito · 17 países · Enero – Junio 2024</p>
+    </div>
+    <div class="stamp"><b>Analytics Engineering</b>Fuente: db_transac · mcg_list</div>
+  </div>
+  <div class="accent"></div>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#cashback">Reto cashback</a><a href="#volumen">Volumen</a><a href="#ticket-trim">Ticket trimestral</a>
+    <a href="#ticket-reg">Ticket regional</a><a href="#mcg">Top comercios</a><a href="#contactless">Adopción contactless</a><a href="#notas">Notas</a>
+  </nav>
+
+  <div class="tiles" id="tiles"></div>
+
+  <!-- RETO CASHBACK -->
+  <section id="cashback">
+    <div class="head"><span class="num">★</span><h2>Reto principal · Cashback mayo 2024</h2></div>
+    <p class="q">¿Cuál es el costo total de la campaña y a cuántas tarjetas impactó?</p>
+    <div class="rules"><span>Crédito</span><span>Emitidas en Chile</span><span>Comercio fuera de Chile (ctry_mrch)</span><span>Mayo 2024</span><span>7% del gasto neto</span><span>Tope 50 USD por tarjeta</span></div>
+    <div class="hero" id="cb-hero"></div>
+    <div class="grid2">
+      <div><h3>Tarjetas según cashback recibido (USD)</h3><div id="cb-dist"></div></div>
+      <div><h3>Sensibilidad: costo según el criterio aplicado (USD)</h3><div id="cb-sens"></div></div>
+    </div>
+    <div class="insight" id="cb-insight"></div>
+  </section>
+
+  <!-- VOLUMEN -->
+  <section id="volumen">
+    <div class="head"><span class="num">1</span><h2>Volumen de tarjetas activas</h2></div>
+    <p class="q">Cantidad de tarjetas por tipo que realizaron transacciones en cada trimestre.</p>
+    <div class="grid2">
+      <div><h3>Tarjetas activas por trimestre</h3><div class="legend"><span><i style="background:var(--purple)"></i>Crédito</span><span><i style="background:var(--yellow)"></i>Débito</span></div><div id="vol"></div></div>
+      <div><h3>Tarjetas activas por producto y tipo</h3><div class="legend"><span><i style="background:var(--purple)"></i>Crédito</span><span><i style="background:var(--yellow)"></i>Débito</span></div><div id="vol-prod"></div></div>
+    </div>
+    <div class="insight" id="vol-insight"></div>
+  </section>
+
+  <!-- TICKET TRIMESTRAL -->
+  <section id="ticket-trim">
+    <div class="head"><span class="num">2</span><h2>Ticket trimestral</h2></div>
+    <p class="q">Gasto promedio por tarjeta de crédito en cada trimestre (gasto neto ÷ tarjetas de crédito activas).</p>
+    <div class="grid3">
+      <div><h3>Gasto promedio por tarjeta de crédito</h3><div id="tt"></div></div>
+      <div><h3>Gasto mensual por tarjeta de crédito activa</h3><div id="tt-mes"></div></div>
+    </div>
+    <div class="insight" id="tt-insight"></div>
+  </section>
+
+  <!-- TICKET REGIONAL -->
+  <section id="ticket-reg">
+    <div class="head"><span class="num">3</span><h2>Ticket regional · Sudamérica</h2></div>
+    <p class="q">Monto promedio por transacción de tarjetas de crédito, por producto, en tarjetas emitidas en países de Sudamérica.</p>
+    <div class="grid3">
+      <div><h3>Ticket promedio por producto (USD)</h3><div id="tr"></div></div>
+      <div><h3>Ticket promedio por país y producto (USD)</h3><div id="tr-heat"></div></div>
+    </div>
+    <div class="insight" id="tr-insight"></div>
+  </section>
+
+  <!-- TOP MCG -->
+  <section id="mcg">
+    <div class="head"><span class="num">4</span><h2>Top 10 comercios por categoría (MCG)</h2></div>
+    <p class="q">Participación de cada Merchant Category Group en el gasto neto total.</p>
+    <div id="mcg-chart"></div>
+    <div class="insight" id="mcg-insight"></div>
+  </section>
+
+  <!-- CONTACTLESS -->
+  <section id="contactless">
+    <div class="head"><span class="num">5</span><h2>Adopción tecnológica · Contactless</h2></div>
+    <p class="q">Porcentaje del gasto pagado con contactless, por país del comercio (ordenado de mayor a menor).</p>
+    <div class="legend"><span><i style="background:var(--blue);border-radius:50%"></i>% gasto contactless del país</span><span><i style="background:var(--yellow);height:3px"></i>Promedio total</span></div>
+    <div id="ctl"></div>
+    <div class="insight" id="ctl-insight"></div>
+  </section>
+
+  <section id="notas">
+    <div class="head"><h2>Notas metodológicas</h2></div>
+    <footer>
+      <ul>
+        <li>Base: 2.400.000 transacciones, 59.997 tarjetas, 1-ene-2024 a 30-jun-2024. Montos en USD.</li>
+        <li>Se estandarizaron <b>product_type</b> (6 escrituras → Crédito / Débito), <b>países</b> (Brasil/Brazil, México/Mexico, Perú/Peru, Panamá/Panama, República/Republica Dominicana), <b>fechas</b> (dd/mm/yyyy y dd-mm-yyyy) y <b>horas</b> (hh:mm:ss y hh.mm.ss).</li>
+        <li>El MCG 35 (12.000 transacciones) no existe en el maestro: se conserva como “Sin categoría” para que los totales cuadren.</li>
+        <li>2.400 montos negativos se tratan como devoluciones: restan en los indicadores de gasto y se excluyen en los promedios por transacción y en el medio de pago.</li>
+        <li>El flag is_xb no es consistente con los países; la condición internacional se recalcula comparando ctry_card y ctry_mrch.</li>
+        <li>Código SQL (DuckDB), supuestos y detalle en el README del repositorio.</li>
+      </ul>
+    </footer>
+  </section>
+</div>
+<div id="tip"></div>
+
+<script>
+const D = {
+  "kpi_volumen": [
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "tarjetas_activas": 46747,
+      "transacciones": 892949
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "tarjetas_activas": 8224,
+      "transacciones": 157051
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "tarjetas_activas": 51037,
+      "transacciones": 1148010
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "tarjetas_activas": 8960,
+      "transacciones": 201990
+    }
+  ],
+  "kpi_volumen_producto": [
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P1",
+      "tarjetas_activas": 16328
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P2",
+      "tarjetas_activas": 13895
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P3",
+      "tarjetas_activas": 9436
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P4",
+      "tarjetas_activas": 4698
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Crédito",
+      "product_name": "P5",
+      "tarjetas_activas": 2390
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P1",
+      "tarjetas_activas": 2837
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P2",
+      "tarjetas_activas": 2490
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P3",
+      "tarjetas_activas": 1648
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P4",
+      "tarjetas_activas": 834
+    },
+    {
+      "trimestre": "Q1-2024",
+      "product_type": "Débito",
+      "product_name": "P5",
+      "tarjetas_activas": 415
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P1",
+      "tarjetas_activas": 17847
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P2",
+      "tarjetas_activas": 15193
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P3",
+      "tarjetas_activas": 10289
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P4",
+      "tarjetas_activas": 5125
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Crédito",
+      "product_name": "P5",
+      "tarjetas_activas": 2583
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P1",
+      "tarjetas_activas": 3110
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P2",
+      "tarjetas_activas": 2694
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P3",
+      "tarjetas_activas": 1803
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P4",
+      "tarjetas_activas": 902
+    },
+    {
+      "trimestre": "Q2-2024",
+      "product_type": "Débito",
+      "product_name": "P5",
+      "tarjetas_activas": 451
+    }
+  ],
+  "kpi_ticket_trimestral": [
+    {
+      "trimestre": "Q1-2024",
+      "tarjetas_credito_activas": 46747,
+      "gasto_neto_usd": 150964927.1,
+      "ticket_promedio_por_tarjeta_usd": 3229.4,
+      "transacciones_por_tarjeta": 19.1
+    },
+    {
+      "trimestre": "Q2-2024",
+      "tarjetas_credito_activas": 51037,
+      "gasto_neto_usd": 256174004.2,
+      "ticket_promedio_por_tarjeta_usd": 5019.38,
+      "transacciones_por_tarjeta": 22.5
+    }
+  ],
+  "tendencia_mensual": [
+    {
+      "anio": 2024,
+      "mes": 1,
+      "product_type": "Crédito",
+      "tarjetas_activas": 43969,
+      "gasto_neto_usd": 40963555.3,
+      "gasto_por_tarjeta_usd": 931.65
+    },
+    {
+      "anio": 2024,
+      "mes": 1,
+      "product_type": "Débito",
+      "tarjetas_activas": 7748,
+      "gasto_neto_usd": 2300551.9,
+      "gasto_por_tarjeta_usd": 296.92
+    },
+    {
+      "anio": 2024,
+      "mes": 2,
+      "product_type": "Crédito",
+      "tarjetas_activas": 45332,
+      "gasto_neto_usd": 49865585.3,
+      "gasto_por_tarjeta_usd": 1100.01
+    },
+    {
+      "anio": 2024,
+      "mes": 2,
+      "product_type": "Débito",
+      "tarjetas_activas": 7984,
+      "gasto_neto_usd": 2841756.3,
+      "gasto_por_tarjeta_usd": 355.93
+    },
+    {
+      "anio": 2024,
+      "mes": 3,
+      "product_type": "Crédito",
+      "tarjetas_activas": 46711,
+      "gasto_neto_usd": 60135786.5,
+      "gasto_por_tarjeta_usd": 1287.4
+    },
+    {
+      "anio": 2024,
+      "mes": 3,
+      "product_type": "Débito",
+      "tarjetas_activas": 8223,
+      "gasto_neto_usd": 3373616.8,
+      "gasto_por_tarjeta_usd": 410.27
+    },
+    {
+      "anio": 2024,
+      "mes": 4,
+      "product_type": "Crédito",
+      "tarjetas_activas": 48162,
+      "gasto_neto_usd": 68493545.6,
+      "gasto_por_tarjeta_usd": 1422.15
+    },
+    {
+      "anio": 2024,
+      "mes": 4,
+      "product_type": "Débito",
+      "tarjetas_activas": 8465,
+      "gasto_neto_usd": 3890029.0,
+      "gasto_por_tarjeta_usd": 459.54
+    },
+    {
+      "anio": 2024,
+      "mes": 5,
+      "product_type": "Crédito",
+      "tarjetas_activas": 49563,
+      "gasto_neto_usd": 82766518.5,
+      "gasto_por_tarjeta_usd": 1669.93
+    },
+    {
+      "anio": 2024,
+      "mes": 5,
+      "product_type": "Débito",
+      "tarjetas_activas": 8712,
+      "gasto_neto_usd": 4623658.8,
+      "gasto_por_tarjeta_usd": 530.72
+    },
+    {
+      "anio": 2024,
+      "mes": 6,
+      "product_type": "Crédito",
+      "tarjetas_activas": 51021,
+      "gasto_neto_usd": 104913940.1,
+      "gasto_por_tarjeta_usd": 2056.29
+    },
+    {
+      "anio": 2024,
+      "mes": 6,
+      "product_type": "Débito",
+      "tarjetas_activas": 8953,
+      "gasto_neto_usd": 5956165.3,
+      "gasto_por_tarjeta_usd": 665.27
+    }
+  ],
+  "kpi_ticket_regional": [
+    {
+      "product_name": "P1",
+      "compras": 487704,
+      "tarjetas": 12173,
+      "ticket_promedio_usd": 67.72,
+      "ticket_mediana_usd": 52.5
+    },
+    {
+      "product_name": "P2",
+      "compras": 410708,
+      "tarjetas": 10282,
+      "ticket_promedio_usd": 118.46,
+      "ticket_mediana_usd": 91.9
+    },
+    {
+      "product_name": "P3",
+      "compras": 282437,
+      "tarjetas": 7052,
+      "ticket_promedio_usd": 187.15,
+      "ticket_mediana_usd": 145.2
+    },
+    {
+      "product_name": "P4",
+      "compras": 139957,
+      "tarjetas": 3511,
+      "ticket_promedio_usd": 593.29,
+      "ticket_mediana_usd": 459.8
+    },
+    {
+      "product_name": "P5",
+      "compras": 69399,
+      "tarjetas": 1734,
+      "ticket_promedio_usd": 1010.47,
+      "ticket_mediana_usd": 778.9
+    }
+  ],
+  "kpi_ticket_regional_pais": [
+    {
+      "pais": "Argentina",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.52,
+      "compras": 107484
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.35,
+      "compras": 91186
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P3",
+      "ticket_promedio_usd": 215.38,
+      "compras": 60833
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P4",
+      "ticket_promedio_usd": 690.22,
+      "compras": 31425
+    },
+    {
+      "pais": "Argentina",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1182.22,
+      "compras": 15024
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.75,
+      "compras": 11084
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.57,
+      "compras": 9826
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P3",
+      "ticket_promedio_usd": 82.28,
+      "compras": 5844
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P4",
+      "ticket_promedio_usd": 266.57,
+      "compras": 2904
+    },
+    {
+      "pais": "Bolivia",
+      "product_name": "P5",
+      "ticket_promedio_usd": 460.03,
+      "compras": 1955
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.44,
+      "compras": 142404
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.66,
+      "compras": 116483
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P3",
+      "ticket_promedio_usd": 215.24,
+      "compras": 84881
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P4",
+      "ticket_promedio_usd": 684.43,
+      "compras": 42625
+    },
+    {
+      "pais": "Brasil",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1172.04,
+      "compras": 20288
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.06,
+      "compras": 57412
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.64,
+      "compras": 51125
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P3",
+      "ticket_promedio_usd": 216.2,
+      "compras": 33523
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P4",
+      "ticket_promedio_usd": 687.13,
+      "compras": 15981
+    },
+    {
+      "pais": "Chile",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1175.21,
+      "compras": 7638
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P1",
+      "ticket_promedio_usd": 78.3,
+      "compras": 71488
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P2",
+      "ticket_promedio_usd": 137.1,
+      "compras": 58954
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P3",
+      "ticket_promedio_usd": 216.13,
+      "compras": 42357
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P4",
+      "ticket_promedio_usd": 689.14,
+      "compras": 18642
+    },
+    {
+      "pais": "Colombia",
+      "product_name": "P5",
+      "ticket_promedio_usd": 1199.08,
+      "compras": 10155
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.71,
+      "compras": 38565
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.52,
+      "compras": 30893
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P3",
+      "ticket_promedio_usd": 83.54,
+      "compras": 21724
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P4",
+      "ticket_promedio_usd": 265.15,
+      "compras": 9981
+    },
+    {
+      "pais": "Ecuador",
+      "product_name": "P5",
+      "ticket_promedio_usd": 450.45,
+      "compras": 5188
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.78,
+      "compras": 3241
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.18,
+      "compras": 2842
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P3",
+      "ticket_promedio_usd": 84.63,
+      "compras": 1989
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P4",
+      "ticket_promedio_usd": 276.2,
+      "compras": 818
+    },
+    {
+      "pais": "Paraguay",
+      "product_name": "P5",
+      "ticket_promedio_usd": 430.56,
+      "compras": 721
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.6,
+      "compras": 48598
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P2",
+      "ticket_promedio_usd": 53.56,
+      "compras": 43109
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P3",
+      "ticket_promedio_usd": 83.76,
+      "compras": 27108
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P4",
+      "ticket_promedio_usd": 267.45,
+      "compras": 15323
+    },
+    {
+      "pais": "Perú",
+      "product_name": "P5",
+      "ticket_promedio_usd": 461.98,
+      "compras": 7333
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P1",
+      "ticket_promedio_usd": 30.59,
+      "compras": 7428
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P2",
+      "ticket_promedio_usd": 52.82,
+      "compras": 6290
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P3",
+      "ticket_promedio_usd": 83.54,
+      "compras": 4178
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P4",
+      "ticket_promedio_usd": 265.15,
+      "compras": 2258
+    },
+    {
+      "pais": "Uruguay",
+      "product_name": "P5",
+      "ticket_promedio_usd": 454.07,
+      "compras": 1097
+    }
+  ],
+  "kpi_top_mcg": [
+    {
+      "ranking": 1,
+      "mcg_id": 1,
+      "mcg_name": "Groceries and Supermarkets",
+      "gasto_neto_usd": 95335277.7,
+      "transacciones": 529170,
+      "pct_gasto": 22.16,
+      "pct_acumulado": 22.16
+    },
+    {
+      "ranking": 2,
+      "mcg_id": 2,
+      "mcg_name": "Restaurants and Dining",
+      "gasto_neto_usd": 73646800.3,
+      "transacciones": 411401,
+      "pct_gasto": 17.12,
+      "pct_acumulado": 39.28
+    },
+    {
+      "ranking": 3,
+      "mcg_id": 3,
+      "mcg_name": "Entertainment",
+      "gasto_neto_usd": 57648996.9,
+      "transacciones": 321787,
+      "pct_gasto": 13.4,
+      "pct_acumulado": 52.68
+    },
+    {
+      "ranking": 4,
+      "mcg_id": 4,
+      "mcg_name": "Travel and Transportation",
+      "gasto_neto_usd": 44456008.0,
+      "transacciones": 249349,
+      "pct_gasto": 10.34,
+      "pct_acumulado": 63.02
+    },
+    {
+      "ranking": 5,
+      "mcg_id": 5,
+      "mcg_name": "Clothing and Accessories",
+      "gasto_neto_usd": 34895828.6,
+      "transacciones": 195217,
+      "pct_gasto": 8.11,
+      "pct_acumulado": 71.13
+    },
+    {
+      "ranking": 6,
+      "mcg_id": 6,
+      "mcg_name": "Electronics and Appliances",
+      "gasto_neto_usd": 27240838.0,
+      "transacciones": 151582,
+      "pct_gasto": 6.33,
+      "pct_acumulado": 77.46
+    },
+    {
+      "ranking": 7,
+      "mcg_id": 7,
+      "mcg_name": "Health and Wellness",
+      "gasto_neto_usd": 21201287.4,
+      "transacciones": 117898,
+      "pct_gasto": 4.93,
+      "pct_acumulado": 82.39
+    },
+    {
+      "ranking": 8,
+      "mcg_id": 8,
+      "mcg_name": "Home Improvement",
+      "gasto_neto_usd": 16422671.9,
+      "transacciones": 91868,
+      "pct_gasto": 3.82,
+      "pct_acumulado": 86.21
+    },
+    {
+      "ranking": 9,
+      "mcg_id": 9,
+      "mcg_name": "Automotive",
+      "gasto_neto_usd": 12781091.3,
+      "transacciones": 71661,
+      "pct_gasto": 2.97,
+      "pct_acumulado": 89.18
+    },
+    {
+      "ranking": 10,
+      "mcg_id": 10,
+      "mcg_name": "Education and Books",
+      "gasto_neto_usd": 9947750.2,
+      "transacciones": 55898,
+      "pct_gasto": 2.31,
+      "pct_acumulado": 91.49
+    },
+    {
+      "ranking": 11,
+      "mcg_id": 11,
+      "mcg_name": "Financial Services",
+      "gasto_neto_usd": 7693963.6,
+      "transacciones": 43411,
+      "pct_gasto": 1.79,
+      "pct_acumulado": 93.28
+    },
+    {
+      "ranking": 12,
+      "mcg_id": 12,
+      "mcg_name": "Professional Services",
+      "gasto_neto_usd": 6147568.6,
+      "transacciones": 33920,
+      "pct_gasto": 1.43,
+      "pct_acumulado": 94.71
+    },
+    {
+      "ranking": 13,
+      "mcg_id": 13,
+      "mcg_name": "Utilities and Bills",
+      "gasto_neto_usd": 4753351.4,
+      "transacciones": 26668,
+      "pct_gasto": 1.11,
+      "pct_acumulado": 95.82
+    },
+    {
+      "ranking": 14,
+      "mcg_id": 14,
+      "mcg_name": "Government Services",
+      "gasto_neto_usd": 3685440.3,
+      "transacciones": 20539,
+      "pct_gasto": 0.86,
+      "pct_acumulado": 96.68
+    },
+    {
+      "ranking": 15,
+      "mcg_id": 15,
+      "mcg_name": "Charity and Donations",
+      "gasto_neto_usd": 2874083.5,
+      "transacciones": 16062,
+      "pct_gasto": 0.67,
+      "pct_acumulado": 97.35
+    },
+    {
+      "ranking": 16,
+      "mcg_id": 16,
+      "mcg_name": "Personal Services",
+      "gasto_neto_usd": 2194940.3,
+      "transacciones": 12346,
+      "pct_gasto": 0.51,
+      "pct_acumulado": 97.86
+    },
+    {
+      "ranking": 17,
+      "mcg_id": 35,
+      "mcg_name": "Sin categoría (MCG 35)",
+      "gasto_neto_usd": 2172188.1,
+      "transacciones": 12000,
+      "pct_gasto": 0.51,
+      "pct_acumulado": 98.37
+    },
+    {
+      "ranking": 18,
+      "mcg_id": 17,
+      "mcg_name": "Office Supplies",
+      "gasto_neto_usd": 1666323.5,
+      "transacciones": 9722,
+      "pct_gasto": 0.39,
+      "pct_acumulado": 98.76
+    },
+    {
+      "ranking": 19,
+      "mcg_id": 18,
+      "mcg_name": "Hardware and Garden",
+      "gasto_neto_usd": 1336486.5,
+      "transacciones": 7537,
+      "pct_gasto": 0.31,
+      "pct_acumulado": 99.07
+    },
+    {
+      "ranking": 20,
+      "mcg_id": 19,
+      "mcg_name": "Furniture and Decor",
+      "gasto_neto_usd": 1038155.9,
+      "transacciones": 5903,
+      "pct_gasto": 0.24,
+      "pct_acumulado": 99.31
+    },
+    {
+      "ranking": 21,
+      "mcg_id": 20,
+      "mcg_name": "Sporting Goods",
+      "gasto_neto_usd": 825392.8,
+      "transacciones": 4641,
+      "pct_gasto": 0.19,
+      "pct_acumulado": 99.5
+    },
+    {
+      "ranking": 22,
+      "mcg_id": 21,
+      "mcg_name": "Beauty and Personal Care",
+      "gasto_neto_usd": 694212.4,
+      "transacciones": 3646,
+      "pct_gasto": 0.16,
+      "pct_acumulado": 99.66
+    },
+    {
+      "ranking": 23,
+      "mcg_id": 22,
+      "mcg_name": "Pet Supplies and Services",
+      "gasto_neto_usd": 535121.2,
+      "transacciones": 2786,
+      "pct_gasto": 0.12,
+      "pct_acumulado": 99.78
+    },
+    {
+      "ranking": 24,
+      "mcg_id": 23,
+      "mcg_name": "Telecommunications",
+      "gasto_neto_usd": 406726.4,
+      "transacciones": 2100,
+      "pct_gasto": 0.09,
+      "pct_acumulado": 99.87
+    },
+    {
+      "ranking": 25,
+      "mcg_id": 24,
+      "mcg_name": "Online Services and Digital Goods",
+      "gasto_neto_usd": 292286.6,
+      "transacciones": 1609,
+      "pct_gasto": 0.07,
+      "pct_acumulado": 99.94
+    },
+    {
+      "ranking": 26,
+      "mcg_id": 25,
+      "mcg_name": "Specialty Retail",
+      "gasto_neto_usd": 231918.0,
+      "transacciones": 1279,
+      "pct_gasto": 0.05,
+      "pct_acumulado": 99.99
+    }
+  ],
+  "kpi_contactless": [
+    {
+      "pais": "El Salvador",
+      "region": "Centroamérica",
+      "gasto_total_usd": 4329102.0,
+      "gasto_contactless_usd": 2817773.5,
+      "pct_gasto_contactless": 65.09
+    },
+    {
+      "pais": "Nicaragua",
+      "region": "Centroamérica",
+      "gasto_total_usd": 2115813.2,
+      "gasto_contactless_usd": 1364517.3,
+      "pct_gasto_contactless": 64.49
+    },
+    {
+      "pais": "Costa Rica",
+      "region": "Centroamérica",
+      "gasto_total_usd": 4277151.0,
+      "gasto_contactless_usd": 2756180.9,
+      "pct_gasto_contactless": 64.44
+    },
+    {
+      "pais": "Honduras",
+      "region": "Centroamérica",
+      "gasto_total_usd": 4364529.9,
+      "gasto_contactless_usd": 2805524.1,
+      "pct_gasto_contactless": 64.28
+    },
+    {
+      "pais": "Ecuador",
+      "region": "Sudamérica",
+      "gasto_total_usd": 21524596.2,
+      "gasto_contactless_usd": 13811103.2,
+      "pct_gasto_contactless": 64.16
+    },
+    {
+      "pais": "Chile",
+      "region": "Sudamérica",
+      "gasto_total_usd": 34406516.5,
+      "gasto_contactless_usd": 22026598.2,
+      "pct_gasto_contactless": 64.02
+    },
+    {
+      "pais": "Panamá",
+      "region": "Centroamérica",
+      "gasto_total_usd": 21685929.5,
+      "gasto_contactless_usd": 13874859.1,
+      "pct_gasto_contactless": 63.98
+    },
+    {
+      "pais": "Paraguay",
+      "region": "Sudamérica",
+      "gasto_total_usd": 2194500.7,
+      "gasto_contactless_usd": 1399664.6,
+      "pct_gasto_contactless": 63.78
+    },
+    {
+      "pais": "Uruguay",
+      "region": "Sudamérica",
+      "gasto_total_usd": 4321038.8,
+      "gasto_contactless_usd": 2755315.7,
+      "pct_gasto_contactless": 63.77
+    },
+    {
+      "pais": "República Dominicana",
+      "region": "Caribe",
+      "gasto_total_usd": 6494990.9,
+      "gasto_contactless_usd": 4136554.5,
+      "pct_gasto_contactless": 63.69
+    },
+    {
+      "pais": "Argentina",
+      "region": "Sudamérica",
+      "gasto_total_usd": 64516297.9,
+      "gasto_contactless_usd": 41037757.4,
+      "pct_gasto_contactless": 63.61
+    },
+    {
+      "pais": "México",
+      "region": "Norteamérica",
+      "gasto_total_usd": 85554297.0,
+      "gasto_contactless_usd": 54390594.0,
+      "pct_gasto_contactless": 63.57
+    },
+    {
+      "pais": "Perú",
+      "region": "Sudamérica",
+      "gasto_total_usd": 30018566.9,
+      "gasto_contactless_usd": 19066584.2,
+      "pct_gasto_contactless": 63.52
+    },
+    {
+      "pais": "Brasil",
+      "region": "Sudamérica",
+      "gasto_total_usd": 86541623.2,
+      "gasto_contactless_usd": 54966780.5,
+      "pct_gasto_contactless": 63.51
+    },
+    {
+      "pais": "Colombia",
+      "region": "Sudamérica",
+      "gasto_total_usd": 43274914.4,
+      "gasto_contactless_usd": 27472412.1,
+      "pct_gasto_contactless": 63.48
+    },
+    {
+      "pais": "Bolivia",
+      "region": "Sudamérica",
+      "gasto_total_usd": 6382350.8,
+      "gasto_contactless_usd": 4051294.5,
+      "pct_gasto_contactless": 63.48
+    },
+    {
+      "pais": "Guatemala",
+      "region": "Centroamérica",
+      "gasto_total_usd": 8549937.7,
+      "gasto_contactless_usd": 5408114.8,
+      "pct_gasto_contactless": 63.25
+    }
+  ],
+  "cashback_resumen": [
+    {
+      "tarjetas_con_compras_elegibles": 4029,
+      "tarjetas_impactadas": 4029,
+      "tarjetas_en_tope": 2676,
+      "gasto_neto_elegible_usd": 7319379.7,
+      "costo_sin_tope_usd": 512358.63,
+      "costo_total_cashback_usd": 178471.62,
+      "ahorro_por_tope_usd": 333887.01,
+      "cashback_promedio_usd": 44.3
+    }
+  ],
+  "cashback_distribucion": [
+    {
+      "rango_cashback_usd": "0 - 10",
+      "tarjetas": 46,
+      "costo_usd": 355.24
+    },
+    {
+      "rango_cashback_usd": "10 - 20",
+      "tarjetas": 157,
+      "costo_usd": 2467.87
+    },
+    {
+      "rango_cashback_usd": "20 - 30",
+      "tarjetas": 310,
+      "costo_usd": 7892.88
+    },
+    {
+      "rango_cashback_usd": "30 - 40",
+      "tarjetas": 402,
+      "costo_usd": 14136.1
+    },
+    {
+      "rango_cashback_usd": "40 - 50",
+      "tarjetas": 438,
+      "costo_usd": 19819.53
+    },
+    {
+      "rango_cashback_usd": "50 (tope)",
+      "tarjetas": 2676,
+      "costo_usd": 133800.0
+    }
+  ],
+  "cashback_sensibilidad": [
+    {
+      "escenario": "A. Criterio aplicado (neto, ctry_mrch, tope 50)",
+      "tarjetas_impactadas": 4029,
+      "costo_con_tope_usd": 178471.62,
+      "costo_sin_tope_usd": 512358.63
+    },
+    {
+      "escenario": "B. Solo compras, sin descontar devoluciones",
+      "tarjetas_impactadas": 4029,
+      "costo_con_tope_usd": 178608.88,
+      "costo_sin_tope_usd": 512908.27
+    },
+    {
+      "escenario": "C. Usando is_xb en vez de ctry_mrch",
+      "tarjetas_impactadas": 3955,
+      "costo_con_tope_usd": 135160.88,
+      "costo_sin_tope_usd": 275044.28
+    },
+    {
+      "escenario": "D. Sin normalizar product_type (solo 'Crédito')",
+      "tarjetas_impactadas": 689,
+      "costo_con_tope_usd": 30183.05,
+      "costo_sin_tope_usd": 82940.24
+    }
+  ],
+  "cashback_por_producto": [
+    {
+      "product_name": "P1",
+      "tarjetas_impactadas": 1386,
+      "costo_usd": 52412.19
+    },
+    {
+      "product_name": "P2",
+      "tarjetas_impactadas": 1248,
+      "costo_usd": 57518.29
+    },
+    {
+      "product_name": "P3",
+      "tarjetas_impactadas": 811,
+      "costo_usd": 39381.51
+    },
+    {
+      "product_name": "P4",
+      "tarjetas_impactadas": 397,
+      "costo_usd": 19819.27
+    },
+    {
+      "product_name": "P5",
+      "tarjetas_impactadas": 187,
+      "costo_usd": 9340.36
+    }
+  ],
+  "resumen_general": [
+    {
+      "transacciones": 2400000,
+      "tarjetas": 59997,
+      "gasto_neto_usd": 430124709.4,
+      "paises": 17,
+      "desde": "2024-01-01T00:00:00.000",
+      "hasta": "2024-06-30T00:00:00.000"
+    }
+  ]
+};
+const C = {blue:'#1A56DB', yellow:'#FBBF24', purple:'#7C3AED', purpleDk:'#4C1D95', line:'#E5E7EB', muted:'#6B7280', gray:'#C7CBD3'};
+const nf  = (v,d=0)=> new Intl.NumberFormat('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const usd = (v,d=0)=> 'US$ ' + nf(v,d);
+const big = v => v>=1e6 ? 'US$ '+nf(v/1e6,1)+' M' : usd(v);
+const NS='http://www.w3.org/2000/svg';
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function el(tag,attrs={},parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent&&parent.appendChild(n);return n}
+function txt(parent,x,y,s,cls,anchor='start',extra={}){const t=el('text',{x,y,class:cls,'text-anchor':anchor,...extra},parent);t.textContent=s;return t}
+function svg(host,w,h){const s=el('svg',{viewBox:`0 0 ${w} ${h}`,width:'100%',role:'img'});document.getElementById(host).appendChild(s);return s}
+function hover(node,html){node.classList.add('mark');node.addEventListener('mousemove',e=>showTip(e,html));node.addEventListener('mouseleave',hideTip)}
+// Barra con extremo de datos redondeado (4px) y base recta
+function barH(g,x,y,w,h,fill){ if(w<=0) return el('rect',{x,y,width:0,height:h},g);
+  const r=Math.min(4,w,h/2); const d=`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`;
+  return el('path',{d,fill},g)}
+function barV(g,x,y,w,h,fill){ const r=Math.min(4,w/2,h); const d=`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; return el('path',{d,fill},g)}
+function table(host,cols,rows,selFn){const d=document.createElement('details');d.innerHTML='<summary>Ver datos</summary>';const t=document.createElement('table');
+  t.innerHTML='<tr>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+rows.map(r=>`<tr class="${selFn&&selFn(r)?'sel':''}">`+cols.map(c=>`<td>${c[1](r)}</td>`).join('')+'</tr>').join('');
+  d.appendChild(t);document.getElementById(host).appendChild(d)}
+// Barras horizontales genéricas (una serie = un color)
+function hbars(host,rows,{label,value,fmt,color,labelW=170,w=560,rowH=30,max,tipFn}){
+  const h=rows.length*rowH+8, s=svg(host,w,h), plotW=w-labelW-90, M=max??Math.max(...rows.map(value));
+  rows.forEach((r,i)=>{const y=i*rowH+4, bw=Math.max(0,value(r))/M*plotW;
+    txt(s,labelW-10,y+rowH/2+4,label(r),'lbl','end');
+    const b=barH(s,labelW,y+6,bw,rowH-12,color(r,i)); hover(b,tipFn?tipFn(r):`<b>${label(r)}</b><br>${fmt(value(r))}`);
+    txt(s,labelW+bw+8,y+rowH/2+4,fmt(value(r)),'val');});
+  return s}
+
+const R=D.resumen_general[0], CB=D.cashback_resumen[0];
+const vol=D.kpi_volumen, q=t=>vol.filter(r=>r.trimestre===t);
+const credQ2=q('Q2-2024').find(r=>r.product_type==='Crédito');
+
+// ---------- Tiles ----------
+document.getElementById('tiles').innerHTML=[
+  ['Transacciones',nf(R.transacciones),'Ene – Jun 2024'],
+  ['Tarjetas con movimiento',nf(R.tarjetas),'Crédito y débito'],
+  ['Gasto neto total',big(R.gasto_neto_usd),'Compras – devoluciones'],
+  ['Costo campaña cashback',usd(CB.costo_total_cashback_usd),nf(CB.tarjetas_impactadas)+' tarjetas impactadas',true]
+].map(([k,v,s,hl])=>`<div class="tile ${hl?'hl':''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+// ---------- Cashback ----------
+document.getElementById('cb-hero').innerHTML=`
+  <div><div class="v">${usd(CB.costo_total_cashback_usd,2)}</div><div class="k">Costo total del cashback para Masterplop</div></div>
+  <div><div class="v">${nf(CB.tarjetas_impactadas)}</div><div class="k">Tarjetas impactadas (cashback &gt; 0)</div></div>
+  <div><div class="v">${nf(CB.tarjetas_en_tope)}</div><div class="k">Tarjetas que llegaron al tope de 50 USD (${nf(100*CB.tarjetas_en_tope/CB.tarjetas_impactadas,1)}%)</div></div>`;
+(()=>{const rows=D.cashback_distribucion, w=560,h=260,l=46,b=36,t=24, s=svg('cb-dist',w,h), M=Math.max(...rows.map(r=>r.tarjetas));
+  const pw=w-l-10, bw=pw/rows.length;
+  [0,1000,2000,3000].forEach(v=>{const y=h-b-(v/M)*(h-b-t)*0.92; el('line',{x1:l,x2:w-10,y1:y,y2:y,stroke:C.line},s); txt(s,l-8,y+4,nf(v),'axis','end')});
+  rows.forEach((r,i)=>{const bh=(r.tarjetas/M)*(h-b-t)*0.92, x=l+i*bw+bw*0.18, y=h-b-bh, top=r.rango_cashback_usd.startsWith('50');
+    const n=barV(s,x,y,bw*0.64,bh,top?C.yellow:C.purple); hover(n,`<b>${r.rango_cashback_usd} USD</b><br>${nf(r.tarjetas)} tarjetas<br>Costo: ${usd(r.costo_usd,2)}`);
+    txt(s,x+bw*0.32,y-6,nf(r.tarjetas),'val','middle'); txt(s,x+bw*0.32,h-b+16,r.rango_cashback_usd,'axis','middle')});
+  table('cb-dist',[['Rango USD',r=>r.rango_cashback_usd],['Tarjetas',r=>nf(r.tarjetas)],['Costo',r=>usd(r.costo_usd,2)]],rows)})();
+(()=>{const rows=D.cashback_sensibilidad;
+  hbars('cb-sens',rows,{label:r=>r.escenario.split('.')[0]+'. '+({A:'Criterio aplicado',B:'Sin restar devoluciones',C:'Usando is_xb',D:'Sin normalizar tipo'})[r.escenario[0]],
+    value:r=>r.costo_con_tope_usd,fmt:v=>usd(v),color:r=>r.escenario[0]==='A'?C.purple:C.gray,labelW:170,rowH:40,
+    tipFn:r=>`<b>${r.escenario}</b><br>Costo con tope: ${usd(r.costo_con_tope_usd,2)}<br>Tarjetas: ${nf(r.tarjetas_impactadas)}<br>Sin tope: ${usd(r.costo_sin_tope_usd,2)}`});
+  table('cb-sens',[['Escenario',r=>r.escenario],['Tarjetas',r=>nf(r.tarjetas_impactadas)],['Con tope',r=>usd(r.costo_con_tope_usd,2)],['Sin tope',r=>usd(r.costo_sin_tope_usd,2)]],rows,r=>r.escenario[0]==='A')})();
+(()=>{const S=D.cashback_sensibilidad, A=S[0], C_=S[2], D_=S[3];
+  document.getElementById('cb-insight').innerHTML=`<b>Lectura:</b> la campaña cuesta <b>${usd(CB.costo_total_cashback_usd,2)}</b> y premia a <b>${nf(CB.tarjetas_impactadas)}</b> tarjetas. El tope de 50 USD es la palanca de costo más importante: sin él la campaña costaría ${usd(CB.costo_sin_tope_usd)}, y el tope ahorra un ${nf(100*CB.ahorro_por_tope_usd/CB.costo_sin_tope_usd,0)}%. Dos de cada tres tarjetas lo alcanzan, así que el gasto internacional de estos clientes es alto. La calidad de datos cambia la respuesta: con el flag is_xb el costo se subestima en ${nf(100*(1-C_.costo_con_tope_usd/A.costo_con_tope_usd),0)}%, y sin normalizar el tipo de producto solo aparecen ${nf(D_.tarjetas_impactadas)} tarjetas (−${nf(100*(1-D_.costo_con_tope_usd/A.costo_con_tope_usd),0)}% del costo).`})();
+
+// ---------- Volumen ----------
+(()=>{const w=560,h=270,l=66,b=34,t=26,s=svg('vol',w,h),M=60000,qs=['Q1-2024','Q2-2024'],gw=(w-l-20)/2;
+  [0,20000,40000,60000].forEach(v=>{const y=h-b-(v/M)*(h-b-t); el('line',{x1:l,x2:w-10,y1:y,y2:y,stroke:C.line},s); txt(s,l-8,y+4,nf(v),'axis','end')});
+  qs.forEach((qq,i)=>{const x0=l+i*gw+gw*0.18, bw=gw*0.3;
+    ['Crédito','Débito'].forEach((tp,j)=>{const r=q(qq).find(z=>z.product_type===tp), bh=r.tarjetas_activas/M*(h-b-t), x=x0+j*(bw+2), y=h-b-bh;
+      const n=barV(s,x,y,bw,bh,tp==='Crédito'?C.purple:C.yellow); hover(n,`<b>${qq} · ${tp}</b><br>${nf(r.tarjetas_activas)} tarjetas<br>${nf(r.transacciones)} transacciones`);
+      txt(s,x+bw/2,y-6,nf(r.tarjetas_activas),'val','middle')});
+    txt(s,x0+gw*0.3+1,h-b+18,qq,'axis','middle')});
+  table('vol',[['Trimestre',r=>r.trimestre],['Tipo',r=>r.product_type],['Tarjetas activas',r=>nf(r.tarjetas_activas)],['Transacciones',r=>nf(r.transacciones)]],vol)})();
+(()=>{const rows=D.kpi_volumen_producto.filter(r=>r.trimestre==='Q2-2024'), w=560,h=270,l=66,b=34,t=34,s=svg('vol-prod',w,h),M=Math.ceil(Math.max(...rows.map(r=>r.tarjetas_activas))/5000)*5000, ps=['P1','P2','P3','P4','P5'], gw=(w-l-20)/5;
+  [...Array(M/5000+1).keys()].map(k=>k*5000).forEach(v=>{const y=h-b-(v/M)*(h-b-t); el('line',{x1:l,x2:w-10,y1:y,y2:y,stroke:C.line},s); txt(s,l-8,y+4,nf(v),'axis','end')});
+  ps.forEach((p,i)=>{const x0=l+i*gw+gw*0.12, bw=gw*0.36;
+    ['Crédito','Débito'].forEach((tp,j)=>{const r=rows.find(z=>z.product_name===p&&z.product_type===tp), bh=r.tarjetas_activas/M*(h-b-t), x=x0+j*(bw+2), y=h-b-bh;
+      const n=barV(s,x,y,bw,bh,tp==='Crédito'?C.purple:C.yellow); hover(n,`<b>${p} · ${tp} · Q2-2024</b><br>${nf(r.tarjetas_activas)} tarjetas`);
+      txt(s,x+bw/2,y-6,nf(r.tarjetas_activas/1000,1)+'k','val','middle',{'font-size':'10.5'})});
+    txt(s,x0+bw+1,h-b+18,p,'axis','middle')});
+  txt(s,w-10,12,'Trimestre Q2-2024','axis','end');
+  table('vol-prod',[['Trimestre',r=>r.trimestre],['Tipo',r=>r.product_type],['Producto',r=>r.product_name],['Tarjetas',r=>nf(r.tarjetas_activas)]],D.kpi_volumen_producto)})();
+(()=>{const c1=q('Q1-2024').find(r=>r.product_type==='Crédito'),d1=q('Q1-2024').find(r=>r.product_type==='Débito'),d2=q('Q2-2024').find(r=>r.product_type==='Débito');
+  const share=100*credQ2.tarjetas_activas/(credQ2.tarjetas_activas+d2.tarjetas_activas);
+  document.getElementById('vol-insight').innerHTML=`<b>Lectura:</b> la base activa crece en ambos tipos entre trimestres: crédito <b>+${nf(100*(credQ2.tarjetas_activas/c1.tarjetas_activas-1),1)}%</b> (${nf(c1.tarjetas_activas)} → ${nf(credQ2.tarjetas_activas)}) y débito <b>+${nf(100*(d2.tarjetas_activas/d1.tarjetas_activas-1),1)}%</b>. Crédito es el negocio principal, con el ${nf(share,0)}% de las tarjetas activas. En la base no aparecen tarjetas prepago, aunque el diccionario las menciona. Por producto, la cartera va de P1 (masivo) a P5, que es el segmento más pequeño.`})();
+
+// ---------- Ticket trimestral ----------
+(()=>{const rows=D.kpi_ticket_trimestral;
+  hbars('tt',rows,{label:r=>r.trimestre,value:r=>r.ticket_promedio_por_tarjeta_usd,fmt:v=>usd(v,0),color:()=>C.purple,labelW:80,w:520,rowH:56,
+    tipFn:r=>`<b>${r.trimestre}</b><br>Ticket: ${usd(r.ticket_promedio_por_tarjeta_usd,2)}<br>Gasto neto: ${big(r.gasto_neto_usd)}<br>Tarjetas: ${nf(r.tarjetas_credito_activas)}<br>Transacciones/tarjeta: ${nf(r.transacciones_por_tarjeta,1)}`});
+  const [a,b]=rows, box=document.createElement('div'); box.className='hero'; box.style.cssText='margin:14px 0 0;padding:12px 16px';
+  box.innerHTML=[['Tarjetas de crédito activas',nf(a.tarjetas_credito_activas)+' → '+nf(b.tarjetas_credito_activas)],['Transacciones por tarjeta',nf(a.transacciones_por_tarjeta,1)+' → '+nf(b.transacciones_por_tarjeta,1)],['Gasto neto crédito',big(a.gasto_neto_usd)+' → '+big(b.gasto_neto_usd)]]
+    .map(([k,v])=>`<div><div class="k">${k}</div><div style="font:600 16px Outfit,Inter,sans-serif;color:#4C1D95">${v}</div></div>`).join('');
+  document.getElementById('tt').appendChild(box);
+  table('tt',[['Trimestre',r=>r.trimestre],['Tarjetas',r=>nf(r.tarjetas_credito_activas)],['Gasto neto',r=>usd(r.gasto_neto_usd)],['Ticket',r=>usd(r.ticket_promedio_por_tarjeta_usd,2)],['Txn/tarjeta',r=>nf(r.transacciones_por_tarjeta,1)]],rows)})();
+(()=>{const rows=D.tendencia_mensual.filter(r=>r.product_type==='Crédito'), w=480,h=240,l=56,b=30,t=20,r_=30,s=svg('tt-mes',w,h), M=2400, mes=['Ene','Feb','Mar','Abr','May','Jun'];
+  const X=i=>l+i*(w-l-r_)/5, Y=v=>h-b-(v/M)*(h-b-t);
+  [0,800,1600,2400].forEach(v=>{el('line',{x1:l,x2:w-r_,y1:Y(v),y2:Y(v),stroke:C.line},s); txt(s,l-8,Y(v)+4,nf(v),'axis','end')});
+  mes.forEach((m,i)=>txt(s,X(i),h-b+18,m,'axis','middle'));
+  el('path',{d:rows.map((r,i)=>(i?'L':'M')+X(i)+','+Y(r.gasto_por_tarjeta_usd)).join(''),fill:'none',stroke:C.purple,'stroke-width':2},s);
+  rows.forEach((r,i)=>{el('circle',{cx:X(i),cy:Y(r.gasto_por_tarjeta_usd),r:4.5,fill:C.purple,stroke:'#fff','stroke-width':2},s);
+    const hit=el('rect',{x:X(i)-20,y:t,width:40,height:h-b-t,fill:'transparent'},s); hover(hit,`<b>${mes[i]} 2024 · Crédito</b><br>${usd(r.gasto_por_tarjeta_usd,2)} por tarjeta<br>${nf(r.tarjetas_activas)} tarjetas activas`)});
+  [0,5].forEach(i=>txt(s,X(i)+(i?4:0),Y(rows[i].gasto_por_tarjeta_usd)-12,usd(rows[i].gasto_por_tarjeta_usd),'val',i?'end':'start'));
+  table('tt-mes',[['Mes',r=>mes[r.mes-1]],['Tarjetas',r=>nf(r.tarjetas_activas)],['Gasto neto',r=>usd(r.gasto_neto_usd)],['Gasto/tarjeta',r=>usd(r.gasto_por_tarjeta_usd,2)]],rows)})();
+(()=>{const [a,b_]=D.kpi_ticket_trimestral, m=D.tendencia_mensual.filter(r=>r.product_type==='Crédito');
+  document.getElementById('tt-insight').innerHTML=`<b>Lectura:</b> el gasto promedio por tarjeta de crédito pasa de <b>${usd(a.ticket_promedio_por_tarjeta_usd)}</b> en Q1 a <b>${usd(b_.ticket_promedio_por_tarjeta_usd)}</b> en Q2 (<b>+${nf(100*(b_.ticket_promedio_por_tarjeta_usd/a.ticket_promedio_por_tarjeta_usd-1),0)}%</b>). El aumento no se explica solo por más tarjetas (+${nf(100*(b_.tarjetas_credito_activas/a.tarjetas_credito_activas-1),0)}%). Cada tarjeta transa más (${nf(a.transacciones_por_tarjeta,1)} → ${nf(b_.transacciones_por_tarjeta,1)} transacciones) y gasta más en cada mes: el gasto mensual por tarjeta se multiplica por ${nf(m[5].gasto_por_tarjeta_usd/m[0].gasto_por_tarjeta_usd,1)} entre enero y junio.`})();
+
+// ---------- Ticket regional ----------
+(()=>{const rows=D.kpi_ticket_regional;
+  hbars('tr',rows,{label:r=>r.product_name,value:r=>r.ticket_promedio_usd,fmt:v=>usd(v,0),color:()=>C.blue,labelW:44,w:500,rowH:40,
+    tipFn:r=>`<b>${r.product_name}</b><br>Promedio: ${usd(r.ticket_promedio_usd,2)}<br>Mediana: ${usd(r.ticket_mediana_usd,2)}<br>${nf(r.compras)} compras · ${nf(r.tarjetas)} tarjetas`});
+  table('tr',[['Producto',r=>r.product_name],['Compras',r=>nf(r.compras)],['Tarjetas',r=>nf(r.tarjetas)],['Promedio',r=>usd(r.ticket_promedio_usd,2)],['Mediana',r=>usd(r.ticket_mediana_usd,2)]],rows)})();
+(()=>{const rows=D.kpi_ticket_regional_pais, ps=['P1','P2','P3','P4','P5'];
+  const paises=[...new Set(rows.map(r=>r.pais))].sort((x,y)=>{const f=p=>rows.find(r=>r.pais===p&&r.product_name==='P3').ticket_promedio_usd; return f(y)-f(x)});
+  const w=500,lw=86,cw=(w-lw)/5,ch=26,h=paises.length*ch+26,s=svg('tr-heat',w,h);
+  // Escala secuencial de un solo tono (morado), normalizada por producto para comparar países
+  const ramp=t=>{const a=[243,238,254],b=[76,29,149];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`};
+  ps.forEach((p,j)=>txt(s,lw+j*cw+cw/2,14,p,'axis','middle'));
+  paises.forEach((pa,i)=>{txt(s,lw-8,22+i*ch+ch/2+4,pa,'lbl','end');
+    ps.forEach((p,j)=>{const col=rows.filter(r=>r.product_name===p).map(r=>r.ticket_promedio_usd), mn=Math.min(...col), mx=Math.max(...col);
+      const r=rows.find(z=>z.pais===pa&&z.product_name===p), tt=(r.ticket_promedio_usd-mn)/(mx-mn);
+      const c=el('rect',{x:lw+j*cw+1,y:22+i*ch+1,width:cw-2,height:ch-2,rx:4,fill:ramp(0.08+0.85*tt)},s); hover(c,`<b>${pa} · ${p}</b><br>${usd(r.ticket_promedio_usd,2)}<br>${nf(r.compras)} compras`);
+      txt(s,lw+j*cw+cw/2,22+i*ch+ch/2+4,nf(r.ticket_promedio_usd),'val','middle',{style:'fill:'+(tt>0.5?'#fff':'#1F2937')})})});
+  table('tr-heat',[['País',r=>r.pais],['Producto',r=>r.product_name],['Ticket',r=>usd(r.ticket_promedio_usd,2)],['Compras',r=>nf(r.compras)]],rows)})();
+(()=>{const r=D.kpi_ticket_regional, p1=r[0], p5=r[4];
+  document.getElementById('tr-insight').innerHTML=`<b>Lectura:</b> los productos están bien segmentados: el ticket crece de <b>${usd(p1.ticket_promedio_usd)}</b> en P1 a <b>${usd(p5.ticket_promedio_usd)}</b> en P5 (unas ${nf(p5.ticket_promedio_usd/p1.ticket_promedio_usd,0)} veces más). Por país aparecen dos grupos claros: <b>Argentina, Brasil, Chile y Colombia</b> tienen tickets cerca de 2,5 veces más altos que Bolivia, Ecuador, Paraguay, Perú y Uruguay en todos los productos. La mediana queda siempre por debajo del promedio, señal de una distribución con cola a la derecha (pocas compras muy grandes).`})();
+
+// ---------- Top MCG ----------
+(()=>{const all=D.kpi_top_mcg, rows=all.filter(r=>r.ranking<=10);
+  hbars('mcg-chart',rows,{label:r=>r.ranking+'. '+r.mcg_name,value:r=>r.pct_gasto,fmt:v=>nf(v,1)+'%',color:(r,i)=>i<3?C.purple:C.blue,labelW:240,w:1100,rowH:32,max:25,
+    tipFn:r=>`<b>#${r.ranking} ${r.mcg_name}</b><br>${nf(r.pct_gasto,2)}% del gasto<br>Acumulado: ${nf(r.pct_acumulado,2)}%<br>${big(r.gasto_neto_usd)} · ${nf(r.transacciones)} txn`});
+  table('mcg-chart',[['#',r=>r.ranking],['MCG',r=>r.mcg_name],['Gasto neto',r=>usd(r.gasto_neto_usd)],['% gasto',r=>nf(r.pct_gasto,2)+'%'],['% acumulado',r=>nf(r.pct_acumulado,2)+'%']],all,r=>r.ranking<=10);
+  const sc=all.find(r=>r.mcg_id===35);
+  document.getElementById('mcg-insight').innerHTML=`<b>Lectura:</b> el gasto está muy concentrado. Las tres primeras categorías (supermercados, restaurantes y entretenimiento) suman el <b>${nf(rows[2].pct_acumulado,1)}%</b> y el Top 10 llega al <b>${nf(rows[9].pct_acumulado,1)}%</b>. Es gasto de consumo cotidiano, un buen terreno para campañas de recurrencia. El MCG sin categoría (35) representa solo el ${nf(sc.pct_gasto,2)}% y queda en el puesto ${sc.ranking}, así que no altera el ranking. Aun así conviene corregirlo en el maestro.`})();
+
+// ---------- Contactless (dot plot: el eje no parte en 0, por eso puntos y no barras) ----------
+(()=>{const rows=D.kpi_contactless, w=1100, lw=170, rowH=26, h=rows.length*rowH+40, s=svg('ctl',w,h), lo=62.5, hi=65.5, X=v=>lw+(v-lo)/(hi-lo)*(w-lw-80);
+  const tot=100*rows.reduce((a,r)=>a+r.gasto_contactless_usd,0)/rows.reduce((a,r)=>a+r.gasto_total_usd,0);
+  for(let v=63;v<=65.01;v+=0.5){el('line',{x1:X(v),x2:X(v),y1:6,y2:h-28,stroke:C.line},s); txt(s,X(v),h-10,nf(v,1)+'%','axis','middle')}
+  el('line',{x1:X(tot),x2:X(tot),y1:2,y2:h-28,stroke:C.yellow,'stroke-width':3},s); txt(s,X(tot)+6,h-30,'Total '+nf(tot,1)+'%','val');
+  rows.forEach((r,i)=>{const y=10+i*rowH+rowH/2;
+    txt(s,lw-10,y+4,r.pais,'lbl','end'); el('line',{x1:lw,x2:X(r.pct_gasto_contactless),y1:y,y2:y,stroke:'#EEF2FF','stroke-width':2},s);
+    const c=el('circle',{cx:X(r.pct_gasto_contactless),cy:y,r:6,fill:C.blue,stroke:'#fff','stroke-width':2},s);
+    hover(c,`<b>${r.pais}</b> (${r.region})<br>${nf(r.pct_gasto_contactless,2)}% contactless<br>${big(r.gasto_contactless_usd)} de ${big(r.gasto_total_usd)}`);
+    txt(s,X(r.pct_gasto_contactless)+12,y+4,nf(r.pct_gasto_contactless,2)+'%','val')});
+  table('ctl',[['País',r=>r.pais],['Región',r=>r.region],['Gasto total',r=>usd(r.gasto_total_usd)],['Gasto contactless',r=>usd(r.gasto_contactless_usd)],['%',r=>nf(r.pct_gasto_contactless,2)+'%']],rows);
+  const f=rows[0], l=rows[rows.length-1];
+  document.getElementById('ctl-insight').innerHTML=`<b>Lectura:</b> la adopción del contactless es alta y pareja en toda la región: cerca de <b>${nf(tot,0)}%</b> del gasto se paga sin contacto. Entre el primer país (${f.pais}, ${nf(f.pct_gasto_contactless,1)}%) y el último (${l.pais}, ${nf(l.pct_gasto_contactless,1)}%) hay apenas ${nf(f.pct_gasto_contactless-l.pct_gasto_contactless,1)} puntos porcentuales, por eso el eje se amplió para que se vean las diferencias. Centroamérica encabeza el ranking. Con una brecha tan pequeña, el foco ya no es masificar la tecnología sino usarla como canal para la experiencia de pago.`})();
+</script>
+</body>
+</html>
